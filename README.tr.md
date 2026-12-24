@@ -2,7 +2,7 @@
 
 **Kuruluşunuzun belgelerine soru sorun. Yanıttaki her cümle kaynağını gösterir ve kaynağın onu destekleyip desteklemediğini söyler.**
 
-[English](README.md) · [Mimari](docs/ARCHITECTURE.md) · [Tanıtım senaryosu](docs/DEMO.tr.md)
+**[Arayüzü deneyin](https://yagizbsrn04-cpu.github.io/colophon/tr/)** (örnek içerik, gerçek yanıt yok) · [English](README.md) · [Mimari](docs/ARCHITECTURE.md) · [Tanıtım senaryosu](docs/DEMO.tr.md)
 
 ![İngilizce bir PDF'ten yanıtlanan Türkçe soru, yanında alıntısıyla](docs/images/answer.png)
 

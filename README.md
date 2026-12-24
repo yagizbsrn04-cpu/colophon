@@ -2,7 +2,7 @@
 
 **Ask questions across your organisation's documents. Every sentence of the answer shows its source, and says whether the source supports it.**
 
-[Türkçe](README.tr.md) · [Architecture](docs/ARCHITECTURE.md) · [Deployment](docs/DEPLOYMENT.md) · [Demo script](docs/DEMO.md) · [Operations and limits](docs/OPERATIONS.md)
+**[Try the interface](https://yagizbsrn04-cpu.github.io/colophon/)** (sample content, no real answers) · [Türkçe](README.tr.md) · [Architecture](docs/ARCHITECTURE.md) · [Deployment](docs/DEPLOYMENT.md) · [Demo script](docs/DEMO.md) · [Operations and limits](docs/OPERATIONS.md)
 
 ![A question in Turkish, answered from an English PDF, with the quote beside it](docs/images/answer.png)
 
