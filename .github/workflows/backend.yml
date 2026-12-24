@@ -17,14 +17,14 @@ jobs:
     env: { COLOPHON_TEST_ADMIN_URL: "postgresql://postgres:ci-only@localhost:5432/postgres", COLOPHON_TEST_REDIS_URL: "redis://localhost:6379/0" }
     defaults: { run: { working-directory: backend } }
     steps:
-      - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y postgresql-client-16 poppler-utils
+      - uses: actions/checkout@v5
+      - run: sudo apt-get update && sudo apt-get install -y postgresql-client poppler-utils
       - run: pipx install uv==0.11.32
       - run: bash run-checks.sh
   stack:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: for n in ADMIN OWNER API WORKER; do echo "DB_${n}_PASSWORD=$(openssl rand -hex 16)"; done > .env
       - run: docker compose up --build --detach --wait --wait-timeout 300 db api worker models web
       - run: docker compose exec -T api python -c "import urllib.request as u; print(u.urlopen('http://127.0.0.1:8000/readyz').read())"
@@ -51,7 +51,7 @@ jobs:
     timeout-minutes: 340
     defaults: { run: { working-directory: backend } }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: pipx install uv==0.11.32
       - run: uv run --frozen python -m app.embedding.benchmark --out results --models-dir models
       - uses: actions/upload-artifact@v4

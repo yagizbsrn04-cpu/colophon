@@ -16,8 +16,8 @@ jobs:
       redis: { image: "redis:7.4-alpine", ports: ["6379:6379"] }
     env: { COLOPHON_TEST_ADMIN_URL: "postgresql://postgres:ci-only@localhost:5432/postgres", COLOPHON_TEST_REDIS_URL: "redis://localhost:6379/1" }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: { node-version: 22, cache: npm, cache-dependency-path: frontend/package-lock.json }
       - run: npm ci
       - run: pipx install uv==0.11.32
@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: frontend } }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: docker build -t frontend .
       - run: docker run -d --name web -p 3000:3000 frontend
       - run: timeout 60 sh -c 'until curl -fs http://localhost:3000/healthz; do sleep 2; done'
