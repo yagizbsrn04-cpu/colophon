@@ -10,6 +10,36 @@
 
 Her şey kendi bilgisayarınızda çalışır. Arama, yanıtlar ve denetim açık modellerle yapılır. Ücretli hizmet yoktur, hiçbir metin bilgisayardan çıkmaz.
 
+## Kısaca ne işe yarar?
+
+Bir şirkette yüzlerce sözleşme, kılavuz ve rapor var. Biri, bir sözleşmenin ne zaman iptal edilebileceğini merak ediyor. Dosyaları tek tek açmak yerine soruyu yazıyor. Yanıt, belgenin adını ve sayfasını söylüyor, dayandığı cümleyi de gösteriyor.
+
+Genel bir sohbet robotundan farkı:
+
+- Modelin eskiden öğrendiklerinden değil, sizin belgelerinizden yanıt verir.
+- Her cümle kaynağını gösterir. Belgelerde yanıt yoksa bunu söyleyecek şekilde yapılmıştır.
+- Belgeler bilgisayarınızda kalır, herkes yalnızca okuma izni olan belgelerden yanıt alır.
+
+Yine de yanılabilir. Önemli bir karardan önce kaynağa bakın.
+
+## Şirketlerin ne işine yarar?
+
+| Ekip | Belgelerinizden yanıtlayabileceği bir soru |
+| --- | --- |
+| **Hukuk ve satın alma** | Bu tedarik sözleşmesini ne zaman feshedebiliriz, maliyeti ne olur? |
+| **İnsan kaynakları** | Yeni başlayan bir çalışanın kaç gün izni var? |
+| **Kalite ve üretim** | Prosedür, teslimattan önce hangi kontrolü istiyor? |
+| **Destek ve satış** | Garantimiz bu durumu kapsıyor mu? |
+| **Yönetim** | Bütün raporlar teslimat gecikmeleri hakkında ne diyor? (araştırma raporu olarak) |
+
+- **Daha az arama:** On dosya açmak yerine tek soru sorulur, ilgili bölüm bir tık uzaktadır.
+- **Denetlenebilir yanıtlar:** Her cümle kaynağını gösterir, kimse modele körü körüne güvenmek zorunda kalmaz.
+- **Diller arası çalışma:** Türk ekip, Almanca bir sözleşme hakkında Türkçe soru sorabilir.
+- **Herkes yalnızca kendi görebileceğini görür:** İzinler arama, yanıt ve raporların hepsinde geçerlidir.
+- **Belgeler şirkette kalır:** Bulut hizmeti yoktur, soru başına ücret ödenmez.
+
+Karar verenlere yardımcı olur, hukuki veya mesleki danışmanlığın yerini tutmaz.
+
 ## Neler yapar?
 
 - **Çalışma alanı:** Belgelerinize soru sorarsınız. Yanıt yoksa uydurmaz, bunu söyler.

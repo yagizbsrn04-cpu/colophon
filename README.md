@@ -10,6 +10,36 @@
 
 Everything runs on your own computer: search, answers and checks use open models. No paid service, and no text leaves the machine.
 
+## In plain words
+
+A company has hundreds of contracts, manuals and reports. Somebody wants to know when a contract can be ended. Instead of opening file after file, they type the question. The answer names the document and the page, and shows the sentence it comes from.
+
+What makes it different from a general chatbot:
+
+- It answers from your own documents, not from what a model once learned.
+- Every sentence shows its source. When the documents do not answer a question, it is built to say so.
+- The documents stay on your computer, and people get answers only from what they may read.
+
+It can still be wrong, so look at the source before an important decision.
+
+## Where it helps a company
+
+| Team | A question it can answer from your documents |
+| --- | --- |
+| **Legal and purchasing** | When can we end this supply contract, and what does it cost? |
+| **Human resources** | How many days of leave does a new employee get? |
+| **Quality and production** | Which check does the procedure require before delivery? |
+| **Support and sales** | Does our warranty cover this case? |
+| **Management** | What do all reports together say about delivery delays? (as a research report) |
+
+- **Less searching.** One question instead of opening ten files, and the passage is one click away.
+- **Answers one can check.** Every sentence shows its source, so nobody has to trust the model blindly.
+- **Across languages.** A Turkish team can ask about a German contract.
+- **Everyone sees only their own.** Rights apply to search, answers and reports alike.
+- **Documents stay in the house.** No cloud service, no fee per question.
+
+It supports people who decide; it does not replace legal or professional advice.
+
 ## What it does
 
 | Area | |
