@@ -1,0 +1,13 @@
+{
+  "question": "Quand pouvons-nous résilier le contrat de fourniture Nordwind, et à quel coût ?",
+  "c1": "Chaque partie peut résilier le contrat avec un préavis écrit de 90 jours.",
+  "c2": "Une résiliation avant le 30 juin 2027 coûte 4 % de la valeur des commandes restantes.",
+  "c3": "Les marchandises déjà livrées peuvent probablement être retournées.",
+  "c4": "Les frais sont annulés après deux livraisons manquées.",
+  "tail": "Vérifiez ce dernier point avec votre service juridique avant de vous y fier.",
+  "error": "La page 14 est une numérisation illisible. Les 38 autres pages n’ont pas été indexées.",
+  "alert1": "品質管理手順書.pdf n’a pas pu être indexé",
+  "detail1": "La page 14 est une numérisation illisible. Remplacez le fichier ou ignorez la page.",
+  "alert2": "12 réponses n’avaient aucune source à l’appui cette semaine",
+  "detail2": "La plupart des questions portaient sur la politique de voyage, qui n’a aucun document."
+}

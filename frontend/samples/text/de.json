@@ -1,0 +1,13 @@
+{
+  "question": "Wann können wir den Liefervertrag mit Nordwind beenden, und was kostet das?",
+  "c1": "Jede Seite kann den Vertrag mit einer Frist von 90 Tagen schriftlich kündigen.",
+  "c2": "Eine Beendigung vor dem 30. Juni 2027 kostet 4 % des verbleibenden Auftragswerts.",
+  "c3": "Bereits gelieferte Ware kann wahrscheinlich zurückgegeben werden.",
+  "c4": "Nach zwei ausgefallenen Lieferungen entfällt die Gebühr.",
+  "tail": "Klären Sie diesen letzten Punkt mit Ihrer Rechtsabteilung, bevor Sie sich darauf verlassen.",
+  "error": "Seite 14 ist ein unleserlicher Scan. Die übrigen 38 Seiten wurden nicht indexiert.",
+  "alert1": "品質管理手順書.pdf konnte nicht indexiert werden",
+  "detail1": "Seite 14 ist ein unleserlicher Scan. Ersetzen Sie die Datei oder überspringen Sie die Seite.",
+  "alert2": "12 Antworten hatten diese Woche keine stützende Quelle",
+  "detail2": "Die meisten Fragen betrafen die Reiserichtlinie, zu der es keine Dokumente gibt."
+}

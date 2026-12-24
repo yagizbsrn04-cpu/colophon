@@ -1,0 +1,25 @@
+# For a public server: docker compose --profile llm -f compose.yaml -f compose.production.yaml up --build --detach
+services:
+  api:
+    environment:
+      COLOPHON_ENVIRONMENT: production
+      COLOPHON_PUBLIC_ORIGINS: '["https://${DOMAIN:?set DOMAIN in .env}"]'
+      COLOPHON_ALLOWED_HOSTS: '["api", "localhost", "127.0.0.1", "${DOMAIN}"]'
+      COLOPHON_SIGN_UP_ENABLED: "${SIGN_UP:-true}"
+    restart: unless-stopped
+  worker:
+    environment: { COLOPHON_PUBLIC_ORIGINS: '["https://${DOMAIN}"]' }
+    restart: unless-stopped
+  web: { restart: unless-stopped }
+  models: { restart: unless-stopped }
+  db: { restart: unless-stopped }
+  redis: { restart: unless-stopped }
+  caddy:  # the only door to the outside; gets and renews the certificate
+    image: caddy:2.10-alpine
+    command: ["caddy", "reverse-proxy", "--from", "${DOMAIN}", "--to", "web:3000"]
+    depends_on: { web: { condition: service_started } }
+    networks: [front]
+    ports: ["80:80", "443:443"]
+    volumes: [certificates:/data]
+    restart: unless-stopped
+volumes: { certificates: {} }

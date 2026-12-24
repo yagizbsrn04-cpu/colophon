@@ -1,0 +1,7264 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Colophon API",
+  "version": "0.12.0"
+ },
+ "paths": {
+  "/healthz": {
+   "get": {
+    "tags": [
+     "system"
+    ],
+    "summary": "Live",
+    "description": "The process is running. Says nothing about its dependencies, so a database outage does not restart it.",
+    "operationId": "live_healthz_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Health"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/readyz": {
+   "get": {
+    "tags": [
+     "system"
+    ],
+    "summary": "Ready",
+    "description": "The service can do work: the database answers and has the schema this version expects.",
+    "operationId": "ready_readyz_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Readiness"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Service Unavailable",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Readiness"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/sign-up": {
+   "post": {
+    "tags": [
+     "account"
+    ],
+    "summary": "Sign Up",
+    "operationId": "sign_up_api_v1_auth_sign_up_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SignUp"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Joined"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/sign-in": {
+   "post": {
+    "tags": [
+     "account"
+    ],
+    "summary": "Sign In",
+    "operationId": "sign_in_api_v1_auth_sign_in_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SignIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/sign-out": {
+   "post": {
+    "tags": [
+     "account"
+    ],
+    "summary": "Sign Out",
+    "operationId": "sign_out_api_v1_auth_sign_out_post",
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     }
+    }
+   }
+  },
+  "/api/v1/me": {
+   "get": {
+    "tags": [
+     "account"
+    ],
+    "summary": "Me",
+    "operationId": "me_api_v1_me_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Me"
+        }
+       }
+      }
+     }
+    }
+   },
+   "patch": {
+    "tags": [
+     "account"
+    ],
+    "summary": "Rename",
+    "operationId": "rename_api_v1_me_patch",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Rename"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/me/password": {
+   "post": {
+    "tags": [
+     "account"
+    ],
+    "summary": "Change Password",
+    "operationId": "change_password_api_v1_me_password_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ChangePassword"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/me/sessions": {
+   "get": {
+    "tags": [
+     "account"
+    ],
+    "summary": "Sessions",
+    "operationId": "sessions_api_v1_me_sessions_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/SessionOut"
+         },
+         "type": "array",
+         "title": "Response Sessions Api V1 Me Sessions Get"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "account"
+    ],
+    "summary": "End Other Sessions",
+    "operationId": "end_other_sessions_api_v1_me_sessions_delete",
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     }
+    }
+   }
+  },
+  "/api/v1/invitations/preview": {
+   "post": {
+    "tags": [
+     "account"
+    ],
+    "summary": "Preview Invitation",
+    "operationId": "preview_invitation_api_v1_invitations_preview_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/InvitationToken"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/InvitationPreview"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/invitations/accept": {
+   "post": {
+    "tags": [
+     "account"
+    ],
+    "summary": "Accept Invitation",
+    "operationId": "accept_invitation_api_v1_invitations_accept_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/InvitationToken"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Joined"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/invitations/join": {
+   "post": {
+    "tags": [
+     "account"
+    ],
+    "summary": "Join As New",
+    "description": "A new account. The address comes from the invitation, never from the visitor.",
+    "operationId": "join_as_new_api_v1_invitations_join_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/JoinAsNew"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Joined"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs": {
+   "post": {
+    "tags": [
+     "organization"
+    ],
+    "summary": "Create Organization",
+    "operationId": "create_organization_api_v1_orgs_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Rename"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Joined"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}": {
+   "patch": {
+    "tags": [
+     "organization"
+    ],
+    "summary": "Rename Organization",
+    "operationId": "rename_organization_api_v1_orgs__org_id__patch",
+    "parameters": [
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Rename"
+       }
+      }
+     }
+    },
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/members": {
+   "get": {
+    "tags": [
+     "organization"
+    ],
+    "summary": "Members",
+    "operationId": "members_api_v1_orgs__org_id__members_get",
+    "parameters": [
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/MemberOut"
+         },
+         "title": "Response Members Api V1 Orgs  Org Id  Members Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/members/{user_id}": {
+   "patch": {
+    "tags": [
+     "organization"
+    ],
+    "summary": "Change Role",
+    "operationId": "change_role_api_v1_orgs__org_id__members__user_id__patch",
+    "parameters": [
+     {
+      "name": "user_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "User Id"
+      }
+     },
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ChangeRole"
+       }
+      }
+     }
+    },
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "organization"
+    ],
+    "summary": "Remove Member",
+    "description": "Admins remove others; anyone may leave.",
+    "operationId": "remove_member_api_v1_orgs__org_id__members__user_id__delete",
+    "parameters": [
+     {
+      "name": "user_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "User Id"
+      }
+     },
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/invitations": {
+   "get": {
+    "tags": [
+     "organization"
+    ],
+    "summary": "Invitations",
+    "operationId": "invitations_api_v1_orgs__org_id__invitations_get",
+    "parameters": [
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/InvitationOut"
+         },
+         "title": "Response Invitations Api V1 Orgs  Org Id  Invitations Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "organization"
+    ],
+    "summary": "Invite",
+    "description": "A second invitation to the same address replaces the first, whose link stops working.",
+    "operationId": "invite_api_v1_orgs__org_id__invitations_post",
+    "parameters": [
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Invite"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/InvitationCreated"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/invitations/{invitation_id}": {
+   "delete": {
+    "tags": [
+     "organization"
+    ],
+    "summary": "Revoke Invitation",
+    "operationId": "revoke_invitation_api_v1_orgs__org_id__invitations__invitation_id__delete",
+    "parameters": [
+     {
+      "name": "invitation_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Invitation Id"
+      }
+     },
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/teams": {
+   "get": {
+    "tags": [
+     "organization"
+    ],
+    "summary": "Teams",
+    "operationId": "teams_api_v1_orgs__org_id__teams_get",
+    "parameters": [
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/TeamOut"
+         },
+         "title": "Response Teams Api V1 Orgs  Org Id  Teams Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "organization"
+    ],
+    "summary": "Create Team",
+    "operationId": "create_team_api_v1_orgs__org_id__teams_post",
+    "parameters": [
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Rename"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TeamOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/teams/{team_id}": {
+   "delete": {
+    "tags": [
+     "organization"
+    ],
+    "summary": "Delete Team",
+    "operationId": "delete_team_api_v1_orgs__org_id__teams__team_id__delete",
+    "parameters": [
+     {
+      "name": "team_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Team Id"
+      }
+     },
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/teams/{team_id}/members/{user_id}": {
+   "put": {
+    "tags": [
+     "organization"
+    ],
+    "summary": "Add To Team",
+    "operationId": "add_to_team_api_v1_orgs__org_id__teams__team_id__members__user_id__put",
+    "parameters": [
+     {
+      "name": "team_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Team Id"
+      }
+     },
+     {
+      "name": "user_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "User Id"
+      }
+     },
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "organization"
+    ],
+    "summary": "Remove From Team",
+    "operationId": "remove_from_team_api_v1_orgs__org_id__teams__team_id__members__user_id__delete",
+    "parameters": [
+     {
+      "name": "team_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Team Id"
+      }
+     },
+     {
+      "name": "user_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "User Id"
+      }
+     },
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/api-keys": {
+   "get": {
+    "tags": [
+     "organization"
+    ],
+    "summary": "Api Keys",
+    "description": "Admins see all keys; others see their own. The database decides.",
+    "operationId": "api_keys_api_v1_orgs__org_id__api_keys_get",
+    "parameters": [
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/KeyOut"
+         },
+         "title": "Response Api Keys Api V1 Orgs  Org Id  Api Keys Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "organization"
+    ],
+    "summary": "Create Api Key",
+    "description": "A key acts for the person who made it and never has more rights than that person has at the moment of use.",
+    "operationId": "create_api_key_api_v1_orgs__org_id__api_keys_post",
+    "parameters": [
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CreateKey"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/KeyCreated"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/api-keys/{key_id}": {
+   "delete": {
+    "tags": [
+     "organization"
+    ],
+    "summary": "Revoke Api Key",
+    "operationId": "revoke_api_key_api_v1_orgs__org_id__api_keys__key_id__delete",
+    "parameters": [
+     {
+      "name": "key_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Key Id"
+      }
+     },
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/audit": {
+   "get": {
+    "tags": [
+     "organization"
+    ],
+    "summary": "Audit",
+    "operationId": "audit_api_v1_orgs__org_id__audit_get",
+    "parameters": [
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     },
+     {
+      "name": "before",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "integer",
+         "minimum": 1
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Before"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 100,
+       "minimum": 1,
+       "default": 50,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AuditPage"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/knowledge-bases": {
+   "get": {
+    "tags": [
+     "knowledge bases"
+    ],
+    "summary": "List Bases",
+    "operationId": "list_bases_api_v1_orgs__org_id__knowledge_bases_get",
+    "parameters": [
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/BaseOut"
+         },
+         "title": "Response List Bases Api V1 Orgs  Org Id  Knowledge Bases Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "knowledge bases"
+    ],
+    "summary": "Create Base",
+    "operationId": "create_base_api_v1_orgs__org_id__knowledge_bases_post",
+    "parameters": [
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CreateBase"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BaseOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/knowledge-bases/{kb_id}": {
+   "patch": {
+    "tags": [
+     "knowledge bases"
+    ],
+    "summary": "Change Base",
+    "operationId": "change_base_api_v1_orgs__org_id__knowledge_bases__kb_id__patch",
+    "parameters": [
+     {
+      "name": "kb_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Kb Id"
+      }
+     },
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ChangeBase"
+       }
+      }
+     }
+    },
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "knowledge bases"
+    ],
+    "summary": "Delete Base",
+    "description": "Deletes every document in it, including restricted ones the administrator cannot read.",
+    "operationId": "delete_base_api_v1_orgs__org_id__knowledge_bases__kb_id__delete",
+    "parameters": [
+     {
+      "name": "kb_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Kb Id"
+      }
+     },
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/knowledge-bases/{kb_id}/access": {
+   "get": {
+    "tags": [
+     "knowledge bases"
+    ],
+    "summary": "Base Access",
+    "operationId": "base_access_api_v1_orgs__org_id__knowledge_bases__kb_id__access_get",
+    "parameters": [
+     {
+      "name": "kb_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Kb Id"
+      }
+     },
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Grant"
+         },
+         "title": "Response Base Access Api V1 Orgs  Org Id  Knowledge Bases  Kb Id  Access Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "put": {
+    "tags": [
+     "knowledge bases"
+    ],
+    "summary": "Set Base Access",
+    "operationId": "set_base_access_api_v1_orgs__org_id__knowledge_bases__kb_id__access_put",
+    "parameters": [
+     {
+      "name": "kb_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Kb Id"
+      }
+     },
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SetGrants"
+       }
+      }
+     }
+    },
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/knowledge-bases/{kb_id}/folders": {
+   "get": {
+    "tags": [
+     "knowledge bases"
+    ],
+    "summary": "Folders",
+    "operationId": "folders_api_v1_orgs__org_id__knowledge_bases__kb_id__folders_get",
+    "parameters": [
+     {
+      "name": "kb_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Kb Id"
+      }
+     },
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/FolderOut"
+         },
+         "title": "Response Folders Api V1 Orgs  Org Id  Knowledge Bases  Kb Id  Folders Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "knowledge bases"
+    ],
+    "summary": "Create Folder",
+    "operationId": "create_folder_api_v1_orgs__org_id__knowledge_bases__kb_id__folders_post",
+    "parameters": [
+     {
+      "name": "kb_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Kb Id"
+      }
+     },
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CreateFolder"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/FolderOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/folders/{folder_id}": {
+   "delete": {
+    "tags": [
+     "knowledge bases"
+    ],
+    "summary": "Delete Folder",
+    "description": "Only an empty one. The database also refuses if it holds a document this person cannot see.",
+    "operationId": "delete_folder_api_v1_orgs__org_id__folders__folder_id__delete",
+    "parameters": [
+     {
+      "name": "folder_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Folder Id"
+      }
+     },
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/knowledge-bases/{kb_id}/documents": {
+   "post": {
+    "tags": [
+     "documents"
+    ],
+    "summary": "Upload",
+    "operationId": "upload_api_v1_orgs__org_id__knowledge_bases__kb_id__documents_post",
+    "parameters": [
+     {
+      "name": "kb_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Kb Id"
+      }
+     },
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     },
+     {
+      "name": "folder_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "uuid"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Folder Id"
+      }
+     },
+     {
+      "name": "x-file-name",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "maxLength": 2000,
+       "description": "Percent-encoded UTF-8",
+       "title": "X-File-Name"
+      },
+      "description": "Percent-encoded UTF-8"
+     }
+    ],
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DocumentOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/documents/{document_id}/versions": {
+   "post": {
+    "tags": [
+     "documents"
+    ],
+    "summary": "Upload Version",
+    "operationId": "upload_version_api_v1_orgs__org_id__documents__document_id__versions_post",
+    "parameters": [
+     {
+      "name": "document_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Document Id"
+      }
+     },
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     },
+     {
+      "name": "x-file-name",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "maxLength": 2000,
+       "description": "Percent-encoded UTF-8",
+       "title": "X-File-Name"
+      },
+      "description": "Percent-encoded UTF-8"
+     }
+    ],
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DocumentOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "tags": [
+     "documents"
+    ],
+    "summary": "Versions",
+    "operationId": "versions_api_v1_orgs__org_id__documents__document_id__versions_get",
+    "parameters": [
+     {
+      "name": "document_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Document Id"
+      }
+     },
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/VersionOut"
+         },
+         "title": "Response Versions Api V1 Orgs  Org Id  Documents  Document Id  Versions Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/documents": {
+   "get": {
+    "tags": [
+     "documents"
+    ],
+    "summary": "Documents",
+    "operationId": "documents_api_v1_orgs__org_id__documents_get",
+    "parameters": [
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     },
+     {
+      "name": "kb_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "uuid"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Kb Id"
+      }
+     },
+     {
+      "name": "folder_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "uuid"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Folder Id"
+      }
+     },
+     {
+      "name": "root_only",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean",
+       "default": false,
+       "title": "Root Only"
+      }
+     },
+     {
+      "name": "q",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "maxLength": 200,
+       "default": "",
+       "title": "Q"
+      }
+     },
+     {
+      "name": "status",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "enum": [
+          "ready",
+          "processing",
+          "failed"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Status"
+      }
+     },
+     {
+      "name": "tag",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "maxLength": 40,
+       "default": "",
+       "title": "Tag"
+      }
+     },
+     {
+      "name": "archived",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean",
+       "default": false,
+       "title": "Archived"
+      }
+     },
+     {
+      "name": "cursor",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "maxLength": 200
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cursor"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 100,
+       "minimum": 1,
+       "default": 50,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DocumentPage"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/documents/{document_id}": {
+   "get": {
+    "tags": [
+     "documents"
+    ],
+    "summary": "Document",
+    "operationId": "document_api_v1_orgs__org_id__documents__document_id__get",
+    "parameters": [
+     {
+      "name": "document_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Document Id"
+      }
+     },
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DocumentOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "patch": {
+    "tags": [
+     "documents"
+    ],
+    "summary": "Change Document",
+    "description": "Only the fields that are sent. A null folder means the top level.",
+    "operationId": "change_document_api_v1_orgs__org_id__documents__document_id__patch",
+    "parameters": [
+     {
+      "name": "document_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Document Id"
+      }
+     },
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ChangeDocument"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DocumentOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "documents"
+    ],
+    "summary": "Delete Document",
+    "operationId": "delete_document_api_v1_orgs__org_id__documents__document_id__delete",
+    "parameters": [
+     {
+      "name": "document_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Document Id"
+      }
+     },
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/documents/{document_id}/text": {
+   "get": {
+    "tags": [
+     "documents"
+    ],
+    "summary": "Document Text",
+    "description": "What the search will see, in reading order.",
+    "operationId": "document_text_api_v1_orgs__org_id__documents__document_id__text_get",
+    "parameters": [
+     {
+      "name": "document_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Document Id"
+      }
+     },
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     },
+     {
+      "name": "after",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": -1,
+       "default": -1,
+       "title": "After"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 200,
+       "minimum": 1,
+       "default": 50,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PassagePage"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/tags": {
+   "get": {
+    "tags": [
+     "documents"
+    ],
+    "summary": "Tags",
+    "description": "Only tags of documents this person can read.",
+    "operationId": "tags_api_v1_orgs__org_id__tags_get",
+    "parameters": [
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "title": "Response Tags Api V1 Orgs  Org Id  Tags Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/documents/{document_id}/reprocess": {
+   "post": {
+    "tags": [
+     "documents"
+    ],
+    "summary": "Reprocess",
+    "operationId": "reprocess_api_v1_orgs__org_id__documents__document_id__reprocess_post",
+    "parameters": [
+     {
+      "name": "document_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Document Id"
+      }
+     },
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DocumentOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/documents/{document_id}/versions/{version_id}/restore": {
+   "post": {
+    "tags": [
+     "documents"
+    ],
+    "summary": "Restore",
+    "description": "An old version becomes the newest one. Nothing in between is lost.",
+    "operationId": "restore_api_v1_orgs__org_id__documents__document_id__versions__version_id__restore_post",
+    "parameters": [
+     {
+      "name": "document_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Document Id"
+      }
+     },
+     {
+      "name": "version_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Version Id"
+      }
+     },
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DocumentOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/documents/{document_id}/versions/{version_id}/file": {
+   "get": {
+    "tags": [
+     "documents"
+    ],
+    "summary": "Download",
+    "operationId": "download_api_v1_orgs__org_id__documents__document_id__versions__version_id__file_get",
+    "parameters": [
+     {
+      "name": "document_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Document Id"
+      }
+     },
+     {
+      "name": "version_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Version Id"
+      }
+     },
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/documents/{document_id}/access": {
+   "get": {
+    "tags": [
+     "documents"
+    ],
+    "summary": "Document Access",
+    "operationId": "document_access_api_v1_orgs__org_id__documents__document_id__access_get",
+    "parameters": [
+     {
+      "name": "document_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Document Id"
+      }
+     },
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DocumentAccess"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "put": {
+    "tags": [
+     "documents"
+    ],
+    "summary": "Set Document Access",
+    "description": "Whoever restricts a document keeps the right to change it.",
+    "operationId": "set_document_access_api_v1_orgs__org_id__documents__document_id__access_put",
+    "parameters": [
+     {
+      "name": "document_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Document Id"
+      }
+     },
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DocumentAccess"
+       }
+      }
+     }
+    },
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/search": {
+   "post": {
+    "tags": [
+     "search"
+    ],
+    "summary": "Search Documents",
+    "description": "Finds passages by their words and by their meaning, in every language, among the documents this person can read.",
+    "operationId": "search_documents_api_v1_orgs__org_id__search_post",
+    "parameters": [
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SearchQuery"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SearchResults"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/assistant": {
+   "get": {
+    "tags": [
+     "assistant"
+    ],
+    "summary": "Assistant State",
+    "operationId": "assistant_state_api_v1_orgs__org_id__assistant_get",
+    "parameters": [
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AssistantState"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/conversations": {
+   "get": {
+    "tags": [
+     "assistant"
+    ],
+    "summary": "List Conversations",
+    "description": "The own conversations, newest first. Nobody else can read them, administrators included.",
+    "operationId": "list_conversations_api_v1_orgs__org_id__conversations_get",
+    "parameters": [
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/ConversationOut"
+         },
+         "title": "Response List Conversations Api V1 Orgs  Org Id  Conversations Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/conversations/{conversation_id}": {
+   "get": {
+    "tags": [
+     "assistant"
+    ],
+    "summary": "Get Conversation",
+    "operationId": "get_conversation_api_v1_orgs__org_id__conversations__conversation_id__get",
+    "parameters": [
+     {
+      "name": "conversation_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Conversation Id"
+      }
+     },
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConversationDetail"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "patch": {
+    "tags": [
+     "assistant"
+    ],
+    "summary": "Rename Conversation",
+    "operationId": "rename_conversation_api_v1_orgs__org_id__conversations__conversation_id__patch",
+    "parameters": [
+     {
+      "name": "conversation_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Conversation Id"
+      }
+     },
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ConversationPatch"
+       }
+      }
+     }
+    },
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "assistant"
+    ],
+    "summary": "Delete Conversation",
+    "operationId": "delete_conversation_api_v1_orgs__org_id__conversations__conversation_id__delete",
+    "parameters": [
+     {
+      "name": "conversation_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Conversation Id"
+      }
+     },
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/ask": {
+   "post": {
+    "tags": [
+     "assistant"
+    ],
+    "summary": "Ask",
+    "description": "Answers from the documents this person can read. Sends the events `start`, `stage`, `text` and `done`.\n\nClosing the connection stops the answer; what is written so far is kept.",
+    "operationId": "ask_api_v1_orgs__org_id__ask_post",
+    "parameters": [
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Question"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "text/event-stream": {}
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/research": {
+   "post": {
+    "tags": [
+     "research"
+    ],
+    "summary": "Start Research",
+    "description": "Starts in the background. Closing the page does not stop it.",
+    "operationId": "start_research_api_v1_orgs__org_id__research_post",
+    "parameters": [
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Topic"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResearchOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "tags": [
+     "research"
+    ],
+    "summary": "List Research",
+    "description": "The own research, newest first. Nobody else can read it, administrators included.",
+    "operationId": "list_research_api_v1_orgs__org_id__research_get",
+    "parameters": [
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/ResearchOut"
+         },
+         "title": "Response List Research Api V1 Orgs  Org Id  Research Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/research/{research_id}": {
+   "get": {
+    "tags": [
+     "research"
+    ],
+    "summary": "Get Research",
+    "operationId": "get_research_api_v1_orgs__org_id__research__research_id__get",
+    "parameters": [
+     {
+      "name": "research_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Research Id"
+      }
+     },
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResearchDetail"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "research"
+    ],
+    "summary": "Delete Research",
+    "operationId": "delete_research_api_v1_orgs__org_id__research__research_id__delete",
+    "parameters": [
+     {
+      "name": "research_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Research Id"
+      }
+     },
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/research/{research_id}/stop": {
+   "post": {
+    "tags": [
+     "research"
+    ],
+    "summary": "Stop Research",
+    "description": "Keeps the sections that are finished. Changes nothing if the research has ended already.",
+    "operationId": "stop_research_api_v1_orgs__org_id__research__research_id__stop_post",
+    "parameters": [
+     {
+      "name": "research_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Research Id"
+      }
+     },
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/research/{research_id}/continue": {
+   "post": {
+    "tags": [
+     "research"
+    ],
+    "summary": "Continue Research",
+    "description": "Takes up research that was stopped, failed or ran out of time. Finished sections stay.",
+    "operationId": "continue_research_api_v1_orgs__org_id__research__research_id__continue_post",
+    "parameters": [
+     {
+      "name": "research_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Research Id"
+      }
+     },
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/evaluation": {
+   "get": {
+    "tags": [
+     "evaluation"
+    ],
+    "summary": "Get Evaluation",
+    "description": "The own questions and measurements. Nobody else can see them: they contain text from documents.",
+    "operationId": "get_evaluation_api_v1_orgs__org_id__evaluation_get",
+    "parameters": [
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EvaluationOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/evaluation/runs/{run_id}": {
+   "get": {
+    "tags": [
+     "evaluation"
+    ],
+    "summary": "Get Results",
+    "operationId": "get_results_api_v1_orgs__org_id__evaluation_runs__run_id__get",
+    "parameters": [
+     {
+      "name": "run_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Run Id"
+      }
+     },
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/ResultOut"
+         },
+         "title": "Response Get Results Api V1 Orgs  Org Id  Evaluation Runs  Run Id  Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/evaluation/cases": {
+   "post": {
+    "tags": [
+     "evaluation"
+    ],
+    "summary": "Add Case",
+    "operationId": "add_case_api_v1_orgs__org_id__evaluation_cases_post",
+    "parameters": [
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CaseIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/evaluation/cases/{case_id}": {
+   "delete": {
+    "tags": [
+     "evaluation"
+    ],
+    "summary": "Delete Case",
+    "operationId": "delete_case_api_v1_orgs__org_id__evaluation_cases__case_id__delete",
+    "parameters": [
+     {
+      "name": "case_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Case Id"
+      }
+     },
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/evaluation/questions": {
+   "post": {
+    "tags": [
+     "evaluation"
+    ],
+    "summary": "Prepare Questions",
+    "description": "Lets the model write questions from the documents this person can read. Runs in the background.",
+    "operationId": "prepare_questions_api_v1_orgs__org_id__evaluation_questions_post",
+    "parameters": [
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LanguageIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RunOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/evaluation/runs": {
+   "post": {
+    "tags": [
+     "evaluation"
+    ],
+    "summary": "Start Measurement",
+    "description": "Asks every question through the normal search and answer path. Runs in the background.",
+    "operationId": "start_measurement_api_v1_orgs__org_id__evaluation_runs_post",
+    "parameters": [
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LanguageIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RunOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/evaluation/runs/{run_id}/stop": {
+   "post": {
+    "tags": [
+     "evaluation"
+    ],
+    "summary": "Stop Measurement",
+    "operationId": "stop_measurement_api_v1_orgs__org_id__evaluation_runs__run_id__stop_post",
+    "parameters": [
+     {
+      "name": "run_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Run Id"
+      }
+     },
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/overview": {
+   "get": {
+    "tags": [
+     "insights"
+    ],
+    "summary": "Get Overview",
+    "operationId": "get_overview_api_v1_orgs__org_id__overview_get",
+    "parameters": [
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     },
+     {
+      "name": "timezone",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "maxLength": 60,
+       "description": "IANA name",
+       "default": "UTC",
+       "title": "Timezone"
+      },
+      "description": "IANA name"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OverviewOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/connectors": {
+   "get": {
+    "tags": [
+     "connectors"
+    ],
+    "summary": "List Connectors",
+    "operationId": "list_connectors_api_v1_orgs__org_id__connectors_get",
+    "parameters": [
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConnectorsOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "connectors"
+    ],
+    "summary": "Connect",
+    "operationId": "connect_api_v1_orgs__org_id__connectors_post",
+    "parameters": [
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ConnectIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsentOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/connectors/google/app": {
+   "put": {
+    "tags": [
+     "connectors"
+    ],
+    "summary": "Set App",
+    "description": "The access data of the organization's own Google project. The secret can be replaced but never read.",
+    "operationId": "set_app_api_v1_orgs__org_id__connectors_google_app_put",
+    "parameters": [
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AppIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/connectors/{connector_id}/reconnect": {
+   "post": {
+    "tags": [
+     "connectors"
+    ],
+    "summary": "Reconnect",
+    "description": "Only the person who connected it: the documents follow the rights of that account.",
+    "operationId": "reconnect_api_v1_orgs__org_id__connectors__connector_id__reconnect_post",
+    "parameters": [
+     {
+      "name": "connector_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Connector Id"
+      }
+     },
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsentOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/connectors/{connector_id}/sync": {
+   "post": {
+    "tags": [
+     "connectors"
+    ],
+    "summary": "Sync Now",
+    "operationId": "sync_now_api_v1_orgs__org_id__connectors__connector_id__sync_post",
+    "parameters": [
+     {
+      "name": "connector_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Connector Id"
+      }
+     },
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/connectors/{connector_id}": {
+   "delete": {
+    "tags": [
+     "connectors"
+    ],
+    "summary": "Disconnect",
+    "description": "Withdraws the permission and deletes the documents that came from this folder.",
+    "operationId": "disconnect_api_v1_orgs__org_id__connectors__connector_id__delete",
+    "parameters": [
+     {
+      "name": "connector_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Connector Id"
+      }
+     },
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/connectors/{connector_id}/problems": {
+   "get": {
+    "tags": [
+     "connectors"
+    ],
+    "summary": "Problems",
+    "description": "Files that were not taken over, and why. Empty for everybody but the person who connected the folder.",
+    "operationId": "problems_api_v1_orgs__org_id__connectors__connector_id__problems_get",
+    "parameters": [
+     {
+      "name": "connector_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Connector Id"
+      }
+     },
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/ProblemOut"
+         },
+         "title": "Response Problems Api V1 Orgs  Org Id  Connectors  Connector Id  Problems Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/system": {
+   "get": {
+    "tags": [
+     "administration"
+    ],
+    "summary": "Get System",
+    "operationId": "get_system_api_v1_orgs__org_id__system_get",
+    "parameters": [
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SystemOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/orgs/{org_id}/system/retry": {
+   "post": {
+    "tags": [
+     "administration"
+    ],
+    "summary": "Retry",
+    "description": "Gives work that failed five times another chance, for example after a service was away.",
+    "operationId": "retry_api_v1_orgs__org_id__system_retry_post",
+    "parameters": [
+     {
+      "name": "org_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Org Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "AppIn": {
+    "properties": {
+     "client_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9.-]{5,200}\\.apps\\.googleusercontent\\.com$",
+      "title": "Client Id"
+     },
+     "client_secret": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 10,
+      "title": "Client Secret"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "client_id",
+     "client_secret"
+    ],
+    "title": "AppIn"
+   },
+   "AssistantState": {
+    "properties": {
+     "state": {
+      "type": "string",
+      "enum": [
+       "ready",
+       "downloading",
+       "loading"
+      ],
+      "title": "State"
+     },
+     "percent": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Percent",
+      "description": "Share of the model that is downloaded"
+     },
+     "model": {
+      "type": "string",
+      "title": "Model"
+     }
+    },
+    "type": "object",
+    "required": [
+     "state",
+     "percent",
+     "model"
+    ],
+    "title": "AssistantState"
+   },
+   "AuditEntry": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "action": {
+      "type": "string",
+      "title": "Action"
+     },
+     "actor": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Actor"
+     },
+     "detail": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "type": "object",
+      "title": "Detail"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "action",
+     "actor",
+     "detail",
+     "created_at"
+    ],
+    "title": "AuditEntry"
+   },
+   "AuditPage": {
+    "properties": {
+     "entries": {
+      "items": {
+       "$ref": "#/components/schemas/AuditEntry"
+      },
+      "type": "array",
+      "title": "Entries"
+     },
+     "next_before": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Next Before"
+     }
+    },
+    "type": "object",
+    "required": [
+     "entries",
+     "next_before"
+    ],
+    "title": "AuditPage"
+   },
+   "BaseOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "description": {
+      "type": "string",
+      "title": "Description"
+     },
+     "level": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "read",
+         "write",
+         "manage"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Level",
+      "description": "Null for an administrator who manages access but may not read."
+     },
+     "can_write": {
+      "type": "boolean",
+      "title": "Can Write"
+     },
+     "documents": {
+      "type": "integer",
+      "title": "Documents"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "description",
+     "level",
+     "can_write",
+     "documents"
+    ],
+    "title": "BaseOut"
+   },
+   "CaseIn": {
+    "properties": {
+     "question": {
+      "type": "string",
+      "maxLength": 500,
+      "minLength": 3,
+      "title": "Question"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "answer",
+       "none"
+      ],
+      "title": "Kind",
+      "description": "none: the documents do not answer it"
+     },
+     "expected": {
+      "type": "string",
+      "maxLength": 500,
+      "title": "Expected",
+      "default": ""
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "question",
+     "kind"
+    ],
+    "title": "CaseIn"
+   },
+   "CaseOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "answer",
+       "none"
+      ],
+      "title": "Kind"
+     },
+     "question": {
+      "type": "string",
+      "title": "Question"
+     },
+     "expected": {
+      "type": "string",
+      "title": "Expected"
+     },
+     "generated": {
+      "type": "boolean",
+      "title": "Generated"
+     },
+     "document_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Document Id"
+     },
+     "document": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Document"
+     },
+     "page_from": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Page From"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "kind",
+     "question",
+     "expected",
+     "generated",
+     "document_id",
+     "document",
+     "page_from"
+    ],
+    "title": "CaseOut"
+   },
+   "ChangeBase": {
+    "properties": {
+     "name": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 100,
+        "minLength": 1
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     },
+     "description": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 500
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Description"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "ChangeBase"
+   },
+   "ChangeDocument": {
+    "properties": {
+     "title": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 300,
+        "minLength": 1,
+        "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Title"
+     },
+     "folder_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Folder Id"
+     },
+     "tags": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string",
+         "maxLength": 40,
+         "minLength": 1,
+         "pattern": "^[^,\\x00-\\x1f]+$"
+        },
+        "type": "array",
+        "maxItems": 20
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tags"
+     },
+     "archived": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Archived"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "ChangeDocument"
+   },
+   "ChangePassword": {
+    "properties": {
+     "current": {
+      "type": "string",
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Current"
+     },
+     "new": {
+      "type": "string",
+      "maxLength": 128,
+      "minLength": 12,
+      "title": "New"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "current",
+     "new"
+    ],
+    "title": "ChangePassword"
+   },
+   "ChangeRole": {
+    "properties": {
+     "role": {
+      "type": "string",
+      "enum": [
+       "viewer",
+       "editor",
+       "admin",
+       "owner"
+      ],
+      "title": "Role"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "role"
+    ],
+    "title": "ChangeRole"
+   },
+   "CitationOut": {
+    "properties": {
+     "marker": {
+      "type": "integer",
+      "title": "Marker"
+     },
+     "document_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Document Id"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "language": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Language"
+     },
+     "ordinal": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ordinal"
+     },
+     "page_from": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Page From"
+     },
+     "page_to": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Page To"
+     },
+     "quote": {
+      "type": "string",
+      "title": "Quote"
+     },
+     "verdict": {
+      "type": "string",
+      "enum": [
+       "supported",
+       "partial",
+       "unsupported",
+       "unchecked"
+      ],
+      "title": "Verdict"
+     },
+     "claim_start": {
+      "type": "integer",
+      "title": "Claim Start",
+      "description": "First character of the claim in the answer"
+     },
+     "claim_end": {
+      "type": "integer",
+      "title": "Claim End"
+     }
+    },
+    "type": "object",
+    "required": [
+     "marker",
+     "document_id",
+     "title",
+     "language",
+     "ordinal",
+     "page_from",
+     "page_to",
+     "quote",
+     "verdict",
+     "claim_start",
+     "claim_end"
+    ],
+    "title": "CitationOut"
+   },
+   "ConnectIn": {
+    "properties": {
+     "folder": {
+      "type": "string",
+      "maxLength": 500,
+      "title": "Folder",
+      "description": "Address of a folder in Google Drive"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "folder"
+    ],
+    "title": "ConnectIn"
+   },
+   "ConnectorOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "provider": {
+      "type": "string",
+      "const": "google_drive",
+      "title": "Provider"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "waiting",
+       "connecting",
+       "active",
+       "reconnect",
+       "failed",
+       "removing"
+      ],
+      "title": "Status"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error"
+     },
+     "folder_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Folder Name"
+     },
+     "account": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Account"
+     },
+     "kb_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Kb Id"
+     },
+     "syncing": {
+      "type": "boolean",
+      "title": "Syncing"
+     },
+     "files": {
+      "type": "integer",
+      "title": "Files"
+     },
+     "problems": {
+      "type": "integer",
+      "title": "Problems"
+     },
+     "last_synced_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Synced At"
+     },
+     "mine": {
+      "type": "boolean",
+      "title": "Mine",
+      "description": "Connected by the person who asks"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "provider",
+     "status",
+     "error",
+     "folder_name",
+     "account",
+     "kb_id",
+     "syncing",
+     "files",
+     "problems",
+     "last_synced_at",
+     "mine"
+    ],
+    "title": "ConnectorOut"
+   },
+   "ConnectorsOut": {
+    "properties": {
+     "available": {
+      "type": "boolean",
+      "title": "Available",
+      "description": "False if the server has no key to protect secrets"
+     },
+     "client_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Client Id",
+      "description": "Set once the access data of the organization's Google project is stored"
+     },
+     "redirect_uri": {
+      "type": "string",
+      "title": "Redirect Uri"
+     },
+     "connectors": {
+      "items": {
+       "$ref": "#/components/schemas/ConnectorOut"
+      },
+      "type": "array",
+      "title": "Connectors"
+     }
+    },
+    "type": "object",
+    "required": [
+     "available",
+     "client_id",
+     "redirect_uri",
+     "connectors"
+    ],
+    "title": "ConnectorsOut"
+   },
+   "ConsentOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "url": {
+      "type": "string",
+      "title": "Url",
+      "description": "Google's page, where the person agrees"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "url"
+    ],
+    "title": "ConsentOut"
+   },
+   "ConversationDetail": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Updated At"
+     },
+     "messages": {
+      "items": {
+       "$ref": "#/components/schemas/MessageOut"
+      },
+      "type": "array",
+      "title": "Messages"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "title",
+     "updated_at",
+     "messages"
+    ],
+    "title": "ConversationDetail"
+   },
+   "ConversationOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Updated At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "title",
+     "updated_at"
+    ],
+    "title": "ConversationOut"
+   },
+   "ConversationPatch": {
+    "properties": {
+     "title": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Title"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "title"
+    ],
+    "title": "ConversationPatch"
+   },
+   "CreateBase": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Name"
+     },
+     "description": {
+      "type": "string",
+      "maxLength": 500,
+      "title": "Description",
+      "default": ""
+     },
+     "everyone": {
+      "type": "boolean",
+      "title": "Everyone",
+      "description": "Give the whole organization access. Editors may then add documents.",
+      "default": true
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "name"
+    ],
+    "title": "CreateBase"
+   },
+   "CreateFolder": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Name"
+     },
+     "parent_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Parent Id"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "name"
+    ],
+    "title": "CreateFolder"
+   },
+   "CreateKey": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Name"
+     },
+     "access": {
+      "type": "string",
+      "enum": [
+       "read",
+       "write"
+      ],
+      "title": "Access"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "name",
+     "access"
+    ],
+    "title": "CreateKey"
+   },
+   "Day": {
+    "properties": {
+     "date": {
+      "type": "string",
+      "format": "date",
+      "title": "Date"
+     },
+     "value": {
+      "type": "integer",
+      "title": "Value"
+     }
+    },
+    "type": "object",
+    "required": [
+     "date",
+     "value"
+    ],
+    "title": "Day"
+   },
+   "DocumentAccess": {
+    "properties": {
+     "restricted": {
+      "type": "boolean",
+      "title": "Restricted"
+     },
+     "grants": {
+      "items": {
+       "$ref": "#/components/schemas/DocumentGrant"
+      },
+      "type": "array",
+      "maxItems": 200,
+      "title": "Grants"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "restricted"
+    ],
+    "title": "DocumentAccess"
+   },
+   "DocumentGrant": {
+    "properties": {
+     "principal_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Principal Id"
+     },
+     "level": {
+      "type": "string",
+      "enum": [
+       "read",
+       "write"
+      ],
+      "title": "Level"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "principal_id",
+     "level"
+    ],
+    "title": "DocumentGrant"
+   },
+   "DocumentOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "kb_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Kb Id"
+     },
+     "folder_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Folder Id"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "file_type": {
+      "type": "string",
+      "title": "File Type"
+     },
+     "size": {
+      "type": "integer",
+      "title": "Size"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "queued",
+       "parsing",
+       "chunking",
+       "embedding",
+       "ready",
+       "failed"
+      ],
+      "title": "Status",
+      "description": "Of the newest version. An older one stays searchable until the newest is ready."
+     },
+     "error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error"
+     },
+     "language": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Language"
+     },
+     "warnings": {
+      "items": {
+       "$ref": "#/components/schemas/Warning"
+      },
+      "type": "array",
+      "title": "Warnings"
+     },
+     "version": {
+      "type": "integer",
+      "title": "Version"
+     },
+     "restricted": {
+      "type": "boolean",
+      "title": "Restricted"
+     },
+     "archived": {
+      "type": "boolean",
+      "title": "Archived"
+     },
+     "can_write": {
+      "type": "boolean",
+      "title": "Can Write"
+     },
+     "tags": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Tags"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "kb_id",
+     "folder_id",
+     "title",
+     "file_type",
+     "size",
+     "status",
+     "error",
+     "language",
+     "warnings",
+     "version",
+     "restricted",
+     "archived",
+     "can_write",
+     "tags",
+     "created_at"
+    ],
+    "title": "DocumentOut"
+   },
+   "DocumentPage": {
+    "properties": {
+     "documents": {
+      "items": {
+       "$ref": "#/components/schemas/DocumentOut"
+      },
+      "type": "array",
+      "title": "Documents"
+     },
+     "next_cursor": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Next Cursor"
+     }
+    },
+    "type": "object",
+    "required": [
+     "documents",
+     "next_cursor"
+    ],
+    "title": "DocumentPage"
+   },
+   "EvaluationOut": {
+    "properties": {
+     "cases": {
+      "items": {
+       "$ref": "#/components/schemas/CaseOut"
+      },
+      "type": "array",
+      "title": "Cases"
+     },
+     "runs": {
+      "items": {
+       "$ref": "#/components/schemas/RunOut"
+      },
+      "type": "array",
+      "title": "Runs",
+      "description": "Newest first"
+     }
+    },
+    "type": "object",
+    "required": [
+     "cases",
+     "runs"
+    ],
+    "title": "EvaluationOut"
+   },
+   "Failed": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "title",
+     "error"
+    ],
+    "title": "Failed"
+   },
+   "Figures": {
+    "properties": {
+     "found": {
+      "prefixItems": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "integer"
+       }
+      ],
+      "type": "array",
+      "maxItems": 2,
+      "minItems": 2,
+      "title": "Found",
+      "description": "Right passage among those the model reads, of how many"
+     },
+     "first": {
+      "prefixItems": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "integer"
+       }
+      ],
+      "type": "array",
+      "maxItems": 2,
+      "minItems": 2,
+      "title": "First",
+      "description": "Right passage in the first place"
+     },
+     "correct": {
+      "prefixItems": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "integer"
+       }
+      ],
+      "type": "array",
+      "maxItems": 2,
+      "minItems": 2,
+      "title": "Correct"
+     },
+     "partial": {
+      "type": "integer",
+      "title": "Partial"
+     },
+     "refused": {
+      "prefixItems": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "integer"
+       }
+      ],
+      "type": "array",
+      "maxItems": 2,
+      "minItems": 2,
+      "title": "Refused",
+      "description": "Questions without an answer that got none"
+     },
+     "supported": {
+      "prefixItems": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "integer"
+       }
+      ],
+      "type": "array",
+      "maxItems": 2,
+      "minItems": 2,
+      "title": "Supported",
+      "description": "Sentences their source proves, of all that were checked"
+     },
+     "seconds": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Seconds",
+      "description": "Median time of an answer"
+     }
+    },
+    "type": "object",
+    "required": [
+     "found",
+     "first",
+     "correct",
+     "partial",
+     "refused",
+     "supported",
+     "seconds"
+    ],
+    "title": "Figures"
+   },
+   "FolderOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "parent_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Parent Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "parent_id",
+     "name"
+    ],
+    "title": "FolderOut"
+   },
+   "GivenUp": {
+    "properties": {
+     "kind": {
+      "type": "string",
+      "title": "Kind"
+     },
+     "count": {
+      "type": "integer",
+      "title": "Count"
+     }
+    },
+    "type": "object",
+    "required": [
+     "kind",
+     "count"
+    ],
+    "title": "GivenUp"
+   },
+   "Grant": {
+    "properties": {
+     "principal_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Principal Id",
+      "description": "A person, a team, or the organization itself for everyone."
+     },
+     "level": {
+      "type": "string",
+      "enum": [
+       "read",
+       "write",
+       "manage"
+      ],
+      "title": "Level"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "principal_id",
+     "level"
+    ],
+    "title": "Grant"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "Health": {
+    "properties": {
+     "status": {
+      "type": "string",
+      "title": "Status"
+     }
+    },
+    "type": "object",
+    "required": [
+     "status"
+    ],
+    "title": "Health"
+   },
+   "InvitationCreated": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "email": {
+      "type": "string",
+      "title": "Email"
+     },
+     "role": {
+      "type": "string",
+      "enum": [
+       "admin",
+       "editor",
+       "viewer"
+      ],
+      "title": "Role"
+     },
+     "expires_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Expires At"
+     },
+     "token": {
+      "type": "string",
+      "title": "Token",
+      "description": "Shown once. Only its hash is stored."
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "email",
+     "role",
+     "expires_at",
+     "token"
+    ],
+    "title": "InvitationCreated"
+   },
+   "InvitationOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "email": {
+      "type": "string",
+      "title": "Email"
+     },
+     "role": {
+      "type": "string",
+      "enum": [
+       "admin",
+       "editor",
+       "viewer"
+      ],
+      "title": "Role"
+     },
+     "expires_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Expires At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "email",
+     "role",
+     "expires_at"
+    ],
+    "title": "InvitationOut"
+   },
+   "InvitationPreview": {
+    "properties": {
+     "organization": {
+      "type": "string",
+      "title": "Organization"
+     },
+     "email": {
+      "type": "string",
+      "title": "Email"
+     },
+     "role": {
+      "type": "string",
+      "enum": [
+       "admin",
+       "editor",
+       "viewer"
+      ],
+      "title": "Role"
+     },
+     "has_account": {
+      "type": "boolean",
+      "title": "Has Account"
+     }
+    },
+    "type": "object",
+    "required": [
+     "organization",
+     "email",
+     "role",
+     "has_account"
+    ],
+    "title": "InvitationPreview"
+   },
+   "InvitationToken": {
+    "properties": {
+     "token": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 20,
+      "title": "Token"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "token"
+    ],
+    "title": "InvitationToken"
+   },
+   "Invite": {
+    "properties": {
+     "email": {
+      "type": "string",
+      "maxLength": 254,
+      "pattern": "^[^\\s@<>\\\"]+@[^\\s@<>\\\"]+\\.[^\\s@<>\\\".]+$",
+      "title": "Email"
+     },
+     "role": {
+      "type": "string",
+      "enum": [
+       "admin",
+       "editor",
+       "viewer"
+      ],
+      "title": "Role"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "email",
+     "role"
+    ],
+    "title": "Invite"
+   },
+   "JoinAsNew": {
+    "properties": {
+     "token": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 20,
+      "title": "Token"
+     },
+     "name": {
+      "type": "string",
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Name"
+     },
+     "password": {
+      "type": "string",
+      "maxLength": 128,
+      "minLength": 12,
+      "title": "Password"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "token",
+     "name",
+     "password"
+    ],
+    "title": "JoinAsNew"
+   },
+   "Joined": {
+    "properties": {
+     "organization_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Organization Id"
+     }
+    },
+    "type": "object",
+    "required": [
+     "organization_id"
+    ],
+    "title": "Joined"
+   },
+   "KeyCreated": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "prefix": {
+      "type": "string",
+      "title": "Prefix"
+     },
+     "access": {
+      "type": "string",
+      "enum": [
+       "read",
+       "write"
+      ],
+      "title": "Access"
+     },
+     "owner": {
+      "type": "string",
+      "title": "Owner"
+     },
+     "last_used_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Used At"
+     },
+     "key": {
+      "type": "string",
+      "title": "Key",
+      "description": "Shown once. Only its hash is stored."
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "prefix",
+     "access",
+     "owner",
+     "last_used_at",
+     "key"
+    ],
+    "title": "KeyCreated"
+   },
+   "KeyOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "prefix": {
+      "type": "string",
+      "title": "Prefix"
+     },
+     "access": {
+      "type": "string",
+      "enum": [
+       "read",
+       "write"
+      ],
+      "title": "Access"
+     },
+     "owner": {
+      "type": "string",
+      "title": "Owner"
+     },
+     "last_used_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Used At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "prefix",
+     "access",
+     "owner",
+     "last_used_at"
+    ],
+    "title": "KeyOut"
+   },
+   "LanguageIn": {
+    "properties": {
+     "language": {
+      "type": "string",
+      "pattern": "^(en|pl|ru|zh|de|fr|es|ar|hi|bg|uk|ja|tr)$",
+      "title": "Language",
+      "description": "Language of the interface",
+      "default": "en"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "LanguageIn"
+   },
+   "Me": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "email": {
+      "type": "string",
+      "title": "Email"
+     },
+     "organizations": {
+      "items": {
+       "$ref": "#/components/schemas/OrganizationOut"
+      },
+      "type": "array",
+      "title": "Organizations"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "email",
+     "organizations"
+    ],
+    "title": "Me"
+   },
+   "MemberOut": {
+    "properties": {
+     "user_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "User Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "email": {
+      "type": "string",
+      "title": "Email"
+     },
+     "role": {
+      "type": "string",
+      "enum": [
+       "viewer",
+       "editor",
+       "admin",
+       "owner"
+      ],
+      "title": "Role"
+     }
+    },
+    "type": "object",
+    "required": [
+     "user_id",
+     "name",
+     "email",
+     "role"
+    ],
+    "title": "MemberOut"
+   },
+   "MessageOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "role": {
+      "type": "string",
+      "enum": [
+       "user",
+       "assistant"
+      ],
+      "title": "Role"
+     },
+     "content": {
+      "type": "string",
+      "title": "Content"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "streaming",
+       "complete",
+       "stopped",
+       "failed"
+      ],
+      "title": "Status"
+     },
+     "found": {
+      "type": "boolean",
+      "title": "Found",
+      "description": "False if the documents do not answer the question"
+     },
+     "model": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Model"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     },
+     "citations": {
+      "items": {
+       "$ref": "#/components/schemas/CitationOut"
+      },
+      "type": "array",
+      "title": "Citations"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "role",
+     "content",
+     "status",
+     "found",
+     "model",
+     "created_at",
+     "citations"
+    ],
+    "title": "MessageOut"
+   },
+   "OrganizationOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "role": {
+      "type": "string",
+      "enum": [
+       "viewer",
+       "editor",
+       "admin",
+       "owner"
+      ],
+      "title": "Role"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "role"
+    ],
+    "title": "OrganizationOut"
+   },
+   "OverviewOut": {
+    "properties": {
+     "scope": {
+      "type": "string",
+      "enum": [
+       "organization",
+       "own"
+      ],
+      "title": "Scope",
+      "description": "Administrators see the organization, others themselves"
+     },
+     "questions": {
+      "items": {
+       "$ref": "#/components/schemas/Day"
+      },
+      "type": "array",
+      "title": "Questions",
+      "description": "Answered questions per day, the last 14 days"
+     },
+     "unanswered": {
+      "type": "integer",
+      "title": "Unanswered",
+      "description": "Questions the documents did not answer"
+     },
+     "claims": {
+      "type": "integer",
+      "title": "Claims",
+      "description": "Sentences that were compared with their source"
+     },
+     "supported": {
+      "type": "integer",
+      "title": "Supported"
+     },
+     "seconds": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Seconds",
+      "description": "Median time from question to checked answer"
+     },
+     "ready": {
+      "type": "integer",
+      "title": "Ready"
+     },
+     "processing": {
+      "type": "integer",
+      "title": "Processing"
+     },
+     "failed": {
+      "type": "integer",
+      "title": "Failed"
+     },
+     "waiting_for_meaning": {
+      "type": "integer",
+      "title": "Waiting For Meaning",
+      "description": "Documents that can be found by their words only for now"
+     },
+     "failures": {
+      "items": {
+       "$ref": "#/components/schemas/Failed"
+      },
+      "type": "array",
+      "title": "Failures",
+      "description": "The latest documents that could not be read"
+     }
+    },
+    "type": "object",
+    "required": [
+     "scope",
+     "questions",
+     "unanswered",
+     "claims",
+     "supported",
+     "seconds",
+     "ready",
+     "processing",
+     "failed",
+     "waiting_for_meaning",
+     "failures"
+    ],
+    "title": "OverviewOut"
+   },
+   "PassageOut": {
+    "properties": {
+     "ordinal": {
+      "type": "integer",
+      "title": "Ordinal"
+     },
+     "heading_path": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Heading Path"
+     },
+     "page_from": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Page From"
+     },
+     "page_to": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Page To"
+     },
+     "content": {
+      "type": "string",
+      "title": "Content"
+     }
+    },
+    "type": "object",
+    "required": [
+     "ordinal",
+     "heading_path",
+     "page_from",
+     "page_to",
+     "content"
+    ],
+    "title": "PassageOut"
+   },
+   "PassagePage": {
+    "properties": {
+     "passages": {
+      "items": {
+       "$ref": "#/components/schemas/PassageOut"
+      },
+      "type": "array",
+      "title": "Passages"
+     },
+     "next_after": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Next After"
+     }
+    },
+    "type": "object",
+    "required": [
+     "passages",
+     "next_after"
+    ],
+    "title": "PassagePage"
+   },
+   "ProblemOut": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "skipped",
+       "failed"
+      ],
+      "title": "Status"
+     },
+     "reason": {
+      "type": "string",
+      "title": "Reason"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "status",
+     "reason"
+    ],
+    "title": "ProblemOut"
+   },
+   "Question": {
+    "properties": {
+     "question": {
+      "type": "string",
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Question"
+     },
+     "conversation_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Conversation Id"
+     },
+     "kb_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Kb Id"
+     },
+     "language": {
+      "type": "string",
+      "pattern": "^(en|pl|ru|zh|de|fr|es|ar|hi|bg|uk|ja|tr)$",
+      "title": "Language",
+      "description": "Language of the interface",
+      "default": "en"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "question"
+    ],
+    "title": "Question"
+   },
+   "Readiness": {
+    "properties": {
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "database": {
+      "type": "string",
+      "title": "Database"
+     },
+     "schema_revision": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Schema Revision"
+     }
+    },
+    "type": "object",
+    "required": [
+     "status",
+     "database",
+     "schema_revision"
+    ],
+    "title": "Readiness"
+   },
+   "Rename": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Name"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "name"
+    ],
+    "title": "Rename"
+   },
+   "ResearchDetail": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "topic": {
+      "type": "string",
+      "title": "Topic"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "queued",
+       "running",
+       "complete",
+       "incomplete",
+       "failed",
+       "cancelled"
+      ],
+      "title": "Status"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     },
+     "stage": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "planning",
+         "searching",
+         "writing",
+         "checking",
+         "reviewing",
+         "summarizing"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Stage"
+     },
+     "current": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Current",
+      "description": "Section that is being worked on"
+     },
+     "language": {
+      "type": "string",
+      "title": "Language"
+     },
+     "model": {
+      "type": "string",
+      "title": "Model"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason",
+      "description": "Why it ended early: time, internal or model_unavailable"
+     },
+     "finished_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Finished At"
+     },
+     "sections": {
+      "items": {
+       "$ref": "#/components/schemas/SectionOut"
+      },
+      "type": "array",
+      "title": "Sections"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "topic",
+     "title",
+     "status",
+     "created_at",
+     "stage",
+     "current",
+     "language",
+     "model",
+     "reason",
+     "finished_at",
+     "sections"
+    ],
+    "title": "ResearchDetail"
+   },
+   "ResearchOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "topic": {
+      "type": "string",
+      "title": "Topic"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "queued",
+       "running",
+       "complete",
+       "incomplete",
+       "failed",
+       "cancelled"
+      ],
+      "title": "Status"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "topic",
+     "title",
+     "status",
+     "created_at"
+    ],
+    "title": "ResearchOut"
+   },
+   "Result": {
+    "properties": {
+     "document_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Document Id"
+     },
+     "kb_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Kb Id"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "language": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Language"
+     },
+     "ordinal": {
+      "type": "integer",
+      "title": "Ordinal",
+      "description": "Position of the passage in its document"
+     },
+     "heading_path": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Heading Path"
+     },
+     "page_from": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Page From"
+     },
+     "page_to": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Page To"
+     },
+     "excerpt": {
+      "type": "string",
+      "title": "Excerpt"
+     },
+     "marks": {
+      "items": {
+       "prefixItems": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "integer"
+        }
+       ],
+       "type": "array",
+       "maxItems": 2,
+       "minItems": 2
+      },
+      "type": "array",
+      "title": "Marks",
+      "description": "Where words of the query stand in the excerpt"
+     },
+     "match": {
+      "type": "string",
+      "enum": [
+       "words",
+       "meaning",
+       "both"
+      ],
+      "title": "Match"
+     },
+     "weak": {
+      "type": "boolean",
+      "title": "Weak",
+      "description": "Only loosely related to the question. Weak passages come after all others."
+     }
+    },
+    "type": "object",
+    "required": [
+     "document_id",
+     "kb_id",
+     "title",
+     "language",
+     "ordinal",
+     "heading_path",
+     "page_from",
+     "page_to",
+     "excerpt",
+     "marks",
+     "match",
+     "weak"
+    ],
+    "title": "Result"
+   },
+   "ResultOut": {
+    "properties": {
+     "case_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Case Id"
+     },
+     "place": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Place"
+     },
+     "answer": {
+      "type": "string",
+      "title": "Answer"
+     },
+     "found": {
+      "type": "boolean",
+      "title": "Found"
+     },
+     "verdict": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "correct",
+         "partial",
+         "wrong"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Verdict"
+     },
+     "claims": {
+      "type": "integer",
+      "title": "Claims"
+     },
+     "supported": {
+      "type": "integer",
+      "title": "Supported"
+     },
+     "latency_ms": {
+      "type": "integer",
+      "title": "Latency Ms"
+     }
+    },
+    "type": "object",
+    "required": [
+     "case_id",
+     "place",
+     "answer",
+     "found",
+     "verdict",
+     "claims",
+     "supported",
+     "latency_ms"
+    ],
+    "title": "ResultOut"
+   },
+   "RunOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "questions",
+       "measure"
+      ],
+      "title": "Kind"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "queued",
+       "running",
+       "complete",
+       "failed",
+       "cancelled"
+      ],
+      "title": "Status"
+     },
+     "current": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Current"
+     },
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     },
+     "version": {
+      "type": "string",
+      "title": "Version"
+     },
+     "model": {
+      "type": "string",
+      "title": "Model"
+     },
+     "search_model": {
+      "type": "string",
+      "title": "Search Model"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     },
+     "figures": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Figures"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "kind",
+     "status",
+     "current",
+     "total",
+     "created_at",
+     "version",
+     "model",
+     "search_model",
+     "reason",
+     "figures"
+    ],
+    "title": "RunOut"
+   },
+   "SearchQuery": {
+    "properties": {
+     "query": {
+      "type": "string",
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Query"
+     },
+     "kb_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Kb Id"
+     },
+     "document_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Document Id"
+     },
+     "limit": {
+      "type": "integer",
+      "maximum": 50.0,
+      "minimum": 1.0,
+      "title": "Limit",
+      "default": 10
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "query"
+    ],
+    "title": "SearchQuery"
+   },
+   "SearchResults": {
+    "properties": {
+     "results": {
+      "items": {
+       "$ref": "#/components/schemas/Result"
+      },
+      "type": "array",
+      "title": "Results"
+     },
+     "meaning": {
+      "type": "boolean",
+      "title": "Meaning",
+      "description": "False while the language model is not available: only words were compared."
+     },
+     "waiting": {
+      "type": "integer",
+      "title": "Waiting",
+      "description": "Documents that can be found by their words, but not by their meaning yet"
+     }
+    },
+    "type": "object",
+    "required": [
+     "results",
+     "meaning",
+     "waiting"
+    ],
+    "title": "SearchResults"
+   },
+   "SectionOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "ordinal": {
+      "type": "integer",
+      "title": "Ordinal",
+      "description": "0 is the summary"
+     },
+     "question": {
+      "type": "string",
+      "title": "Question"
+     },
+     "follow_up": {
+      "type": "boolean",
+      "title": "Follow Up",
+      "description": "Asked after the first answers were read"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "pending",
+       "done",
+       "missing"
+      ],
+      "title": "Status"
+     },
+     "content": {
+      "type": "string",
+      "title": "Content"
+     },
+     "searches": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Searches"
+     },
+     "passages": {
+      "type": "integer",
+      "title": "Passages",
+      "description": "Passages that were read for this section"
+     },
+     "citations": {
+      "items": {
+       "$ref": "#/components/schemas/CitationOut"
+      },
+      "type": "array",
+      "title": "Citations"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "ordinal",
+     "question",
+     "follow_up",
+     "status",
+     "content",
+     "searches",
+     "passages",
+     "citations"
+    ],
+    "title": "SectionOut"
+   },
+   "SessionOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "current": {
+      "type": "boolean",
+      "title": "Current"
+     },
+     "user_agent": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "User Agent"
+     },
+     "last_seen_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Last Seen At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "current",
+     "user_agent",
+     "last_seen_at"
+    ],
+    "title": "SessionOut"
+   },
+   "SetGrants": {
+    "properties": {
+     "grants": {
+      "items": {
+       "$ref": "#/components/schemas/Grant"
+      },
+      "type": "array",
+      "maxItems": 200,
+      "title": "Grants"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "grants"
+    ],
+    "title": "SetGrants"
+   },
+   "SignIn": {
+    "properties": {
+     "email": {
+      "type": "string",
+      "maxLength": 254,
+      "pattern": "^[^\\s@<>\\\"]+@[^\\s@<>\\\"]+\\.[^\\s@<>\\\".]+$",
+      "title": "Email"
+     },
+     "password": {
+      "type": "string",
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Password"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "email",
+     "password"
+    ],
+    "title": "SignIn"
+   },
+   "SignUp": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Name"
+     },
+     "email": {
+      "type": "string",
+      "maxLength": 254,
+      "pattern": "^[^\\s@<>\\\"]+@[^\\s@<>\\\"]+\\.[^\\s@<>\\\".]+$",
+      "title": "Email"
+     },
+     "password": {
+      "type": "string",
+      "maxLength": 128,
+      "minLength": 12,
+      "title": "Password"
+     },
+     "organization": {
+      "type": "string",
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Organization"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "name",
+     "email",
+     "password",
+     "organization"
+    ],
+    "title": "SignUp"
+   },
+   "SystemOut": {
+    "properties": {
+     "version": {
+      "type": "string",
+      "title": "Version"
+     },
+     "search_model": {
+      "type": "string",
+      "title": "Search Model"
+     },
+     "search_ready": {
+      "type": "boolean",
+      "title": "Search Ready"
+     },
+     "answer_model": {
+      "type": "string",
+      "title": "Answer Model"
+     },
+     "answer_ready": {
+      "type": "boolean",
+      "title": "Answer Ready"
+     },
+     "worker": {
+      "type": "string",
+      "enum": [
+       "idle",
+       "working",
+       "late"
+      ],
+      "title": "Worker",
+      "description": "late: work has been waiting for more than two minutes"
+     },
+     "waiting": {
+      "type": "integer",
+      "title": "Waiting"
+     },
+     "given_up": {
+      "items": {
+       "$ref": "#/components/schemas/GivenUp"
+      },
+      "type": "array",
+      "title": "Given Up"
+     },
+     "documents": {
+      "type": "integer",
+      "title": "Documents"
+     },
+     "bytes": {
+      "type": "integer",
+      "title": "Bytes"
+     },
+     "passages": {
+      "type": "integer",
+      "title": "Passages"
+     },
+     "members": {
+      "type": "integer",
+      "title": "Members"
+     },
+     "questions": {
+      "type": "integer",
+      "title": "Questions",
+      "description": "Questions and research of the last 30 days"
+     },
+     "tokens": {
+      "type": "integer",
+      "title": "Tokens",
+      "description": "Read and written by the answer model in the last 30 days"
+     }
+    },
+    "type": "object",
+    "required": [
+     "version",
+     "search_model",
+     "search_ready",
+     "answer_model",
+     "answer_ready",
+     "worker",
+     "waiting",
+     "given_up",
+     "documents",
+     "bytes",
+     "passages",
+     "members",
+     "questions",
+     "tokens"
+    ],
+    "title": "SystemOut"
+   },
+   "TeamOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "member_ids": {
+      "items": {
+       "type": "string",
+       "format": "uuid"
+      },
+      "type": "array",
+      "title": "Member Ids"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "member_ids"
+    ],
+    "title": "TeamOut"
+   },
+   "Topic": {
+    "properties": {
+     "topic": {
+      "type": "string",
+      "maxLength": 1000,
+      "minLength": 3,
+      "title": "Topic"
+     },
+     "kb_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Kb Id"
+     },
+     "language": {
+      "type": "string",
+      "pattern": "^(en|pl|ru|zh|de|fr|es|ar|hi|bg|uk|ja|tr)$",
+      "title": "Language",
+      "description": "Language of the interface",
+      "default": "en"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "topic"
+    ],
+    "title": "Topic"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   },
+   "VersionOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "version": {
+      "type": "integer",
+      "title": "Version"
+     },
+     "file_name": {
+      "type": "string",
+      "title": "File Name"
+     },
+     "size": {
+      "type": "integer",
+      "title": "Size"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "queued",
+       "parsing",
+       "chunking",
+       "embedding",
+       "ready",
+       "failed"
+      ],
+      "title": "Status"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error"
+     },
+     "current": {
+      "type": "boolean",
+      "title": "Current"
+     },
+     "author": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Author"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "version",
+     "file_name",
+     "size",
+     "status",
+     "error",
+     "current",
+     "author",
+     "created_at"
+    ],
+    "title": "VersionOut"
+   },
+   "Warning": {
+    "properties": {
+     "code": {
+      "type": "string",
+      "title": "Code"
+     },
+     "pages": {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array",
+      "title": "Pages",
+      "default": []
+     },
+     "count": {
+      "type": "integer",
+      "title": "Count",
+      "default": 0
+     }
+    },
+    "type": "object",
+    "required": [
+     "code"
+    ],
+    "title": "Warning"
+   }
+  }
+ }
+}

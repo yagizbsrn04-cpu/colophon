@@ -1,0 +1,10 @@
+.env
+backend/data/
+/model-testi/
+/yapay-zeka/
+*.rdb
+__pycache__/
+/screenshots/
+/evidence/
+/_to_delete/
+node_modules/

@@ -1,0 +1,114 @@
+@import "tailwindcss";
+@import "@fontsource-variable/ibm-plex-sans/wdth.css";
+@import "@fontsource/ibm-plex-sans-arabic/400.css";
+@import "@fontsource/ibm-plex-sans-arabic/600.css";
+@import "@fontsource/ibm-plex-sans-devanagari/400.css";
+@import "@fontsource/ibm-plex-sans-devanagari/600.css";
+@import "@fontsource/ibm-plex-sans-sc/400.css";
+@import "@fontsource/ibm-plex-sans-sc/600.css";
+@import "@fontsource/ibm-plex-sans-jp/400.css";
+@import "@fontsource/ibm-plex-sans-jp/600.css";
+@import "@fontsource/ibm-plex-serif/400.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+
+/* Tokens. light-dark() follows color-scheme, so each theme is a chosen pair, not an inversion. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f7f8fb, #0e1320);
+  --surface: light-dark(#ffffff, #151b2b);
+  --raised: light-dark(#eef1f7, #1c2336);
+  --line: light-dark(#dde2ec, #2a3248);
+  --line-strong: light-dark(#8590a8, #66718c);
+  --ink: light-dark(#161c2c, #e8ebf4);
+  --muted: light-dark(#5a647c, #98a2ba);
+  --accent: light-dark(#5b4bd6, #a89cfa);
+  --accent-fill: light-dark(#5b4bd6, #6d5ce0);
+  --accent-fill-hover: light-dark(#4a3bc0, #7161e4);
+  --accent-wash: light-dark(#eceafb, #25244a);
+  --supported: light-dark(#1f7a55, #4fb58a);
+  --partial: light-dark(#8a5a00, #d9a441);
+  --unsupported: light-dark(#b3352b, #ee7d73);
+  --chart-1: light-dark(#5b4bd6, #8b7cf6);
+  --chart-2: light-dark(#1787b5, #1ba0b8);
+  --r-control: 4px;
+  --r-float: 8px;
+  --scrim: light-dark(rgb(22 28 44 / 0.4), rgb(4 6 12 / 0.65));
+  --float: 0 12px 32px -8px light-dark(rgb(22 28 44 / 0.22), rgb(0 0 0 / 0.6));
+  --plex: "IBM Plex Sans Variable", "IBM Plex Sans Arabic", "IBM Plex Sans Devanagari";
+  --sans: var(--plex), "IBM Plex Sans SC", "IBM Plex Sans JP", system-ui, sans-serif;
+}
+/* Accent and corners are chosen on the design page. Every pair is checked for text contrast on all surfaces. */
+:root[data-accent="blue"] {
+  --accent: light-dark(#1f5fbf, #8ab6ff); --accent-fill: light-dark(#1f5fbf, #2f6fd0); --accent-fill-hover: light-dark(#184f9f, #3673cc); --accent-wash: light-dark(#e3ecfa, #1a2c4d);
+  --chart-1: light-dark(#2f6fd0, #4d8fe8); --chart-2: light-dark(#c2571a, #d0743c);
+}
+:root[data-accent="magenta"] {
+  --accent: light-dark(#a1307a, #f09acd); --accent-fill: light-dark(#a1307a, #b5408b); --accent-fill-hover: light-dark(#862766, #bb4a92); --accent-wash: light-dark(#f9e6f2, #401f38);
+  --chart-1: light-dark(#a1307a, #d65ba6); --chart-2: light-dark(#1787b5, #4d8fe8);
+}
+/* Slate is too grey to carry data, so charts use the blue pair. */
+:root[data-accent="slate"] {
+  --accent: light-dark(#44516d, #b9c3da); --accent-fill: light-dark(#44516d, #56658a); --accent-fill-hover: light-dark(#36415a, #5f6e92); --accent-wash: light-dark(#e6eaf2, #27304a);
+  --chart-1: light-dark(#2f6fd0, #4d8fe8); --chart-2: light-dark(#c2571a, #d0743c);
+}
+:root[data-corners="sharp"] { --r-control: 0px; --r-float: 0px; }
+:root[data-corners="round"] { --r-control: 10px; --r-float: 16px; }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+/* Chinese and Japanese share code points but not letterforms, so the order follows the language. */
+:lang(ja) { --sans: var(--plex), "IBM Plex Sans JP", "IBM Plex Sans SC", system-ui, sans-serif; }
+
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--bg); --color-surface: var(--surface); --color-raised: var(--raised);
+  --color-line: var(--line); --color-line-strong: var(--line-strong); --color-ink: var(--ink); --color-muted: var(--muted);
+  --color-accent: var(--accent); --color-accent-fill: var(--accent-fill); --color-accent-fill-hover: var(--accent-fill-hover); --color-accent-wash: var(--accent-wash);
+  --color-supported: var(--supported); --color-partial: var(--partial); --color-unsupported: var(--unsupported);
+  --color-white: #ffffff; --color-scrim: var(--scrim);
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --radius-*: initial; --radius-control: var(--r-control); --radius-float: var(--r-float); --radius-full: 999px;
+  --shadow-*: initial; --shadow-float: var(--float);
+  --text-*: initial;
+  --text-12: 0.75rem; --text-12--line-height: 1.125rem;
+  --text-13: 0.8125rem; --text-13--line-height: 1.25rem;
+  --text-14: 0.875rem; --text-14--line-height: 1.375rem;
+  --text-16: 1rem; --text-16--line-height: 1.75rem;
+  --text-20: 1.25rem; --text-20--line-height: 1.75rem;
+  --text-28: 1.75rem; --text-28--line-height: 2.25rem;
+  --text-60: 3.75rem; --text-60--line-height: 4rem;
+  --text-44: 2.75rem; --text-44--line-height: 3.125rem;
+  --breakpoint-*: initial; --breakpoint-md: 768px; --breakpoint-xl: 1200px;
+}
+
+@layer base {
+  html, [lang] { font-family: var(--sans); }
+  body { background: var(--bg); color: var(--ink); font-size: 0.875rem; line-height: 1.375rem; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-weight: 600; font-stretch: 88%; text-wrap: balance; }
+  p, dd { text-wrap: pretty; }
+  button:not(:disabled), [role="menuitem"], [role="menuitemradio"] { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  ::selection { background: var(--accent-wash); }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+}
+
+@layer components {
+  /* Words quoted from a document. Scripts without a serif in the family fall back to their Plex Sans. */
+  .source-voice { font-family: "IBM Plex Serif", var(--sans); }
+  .claim { text-decoration-line: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-skip-ink: none; border-radius: 2px; transition: background-color 120ms; text-align: start; }
+  .claim[data-verdict="supported"] { text-decoration-style: solid; text-decoration-color: var(--supported); }
+  .claim[data-verdict="partial"] { text-decoration-style: dashed; text-decoration-color: var(--partial); }
+  .claim[data-verdict="unsupported"] { text-decoration-style: wavy; text-decoration-thickness: 1.5px; text-decoration-color: var(--unsupported); }
+  .claim[data-verdict="unchecked"] { text-decoration-style: dotted; text-decoration-color: var(--line-strong); }
+  .claim:hover, .claim[aria-pressed="true"] { background: var(--accent-wash); }
+  .fade-in { animation: fade 120ms ease-out; }
+  .slide-in { animation: slide 180ms ease-out; }
+  .slide-up { animation: slide-up 180ms ease-out; }
+  .skeleton { background: var(--line); border-radius: 3px; animation: appear 0ms 200ms both, pulse 1.6s 200ms ease-in-out infinite; }
+}
+/* Paper is white, whatever theme is on the screen. */
+@media print { :root, :root[data-theme] { color-scheme: light; } @page { margin: 18mm; } h2, h3 { break-after: avoid; } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes slide { from { opacity: 0; translate: var(--slide-from, 24px) 0; } }
+@keyframes slide-up { from { translate: 0 24px; opacity: 0; } }
+@keyframes appear { from { visibility: hidden; } }
+@keyframes pulse { 50% { opacity: 0.5; } }

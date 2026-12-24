@@ -1,0 +1,13 @@
+{
+  "question": "Kiedy możemy rozwiązać umowę dostaw z Nordwind i ile to kosztuje?",
+  "c1": "Każda ze stron może rozwiązać umowę z 90-dniowym pisemnym wypowiedzeniem.",
+  "c2": "Rozwiązanie przed 30 czerwca 2027 r. kosztuje 4% wartości pozostałych zamówień.",
+  "c3": "Dostarczony już towar prawdopodobnie można zwrócić.",
+  "c4": "Opłata nie obowiązuje po dwóch niezrealizowanych dostawach.",
+  "tail": "Zanim oprzesz się na ostatnim punkcie, sprawdź go z działem prawnym.",
+  "error": "Strona 14 to nieczytelny skan. Pozostałe 38 stron nie zostało zindeksowanych.",
+  "alert1": "Nie udało się zindeksować pliku 品質管理手順書.pdf",
+  "detail1": "Strona 14 to nieczytelny skan. Zastąp plik lub pomiń stronę.",
+  "alert2": "W tym tygodniu 12 odpowiedzi nie miało potwierdzającego źródła",
+  "detail2": "Większość pytań dotyczyła zasad podróży, dla których nie ma dokumentów."
+}

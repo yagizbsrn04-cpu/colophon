@@ -1,0 +1,5 @@
+Client code against the real llama.cpp server (compiled from the llama-cpp-python 0.3.38 source) with a random model
+ready True
+stream of 20 characters Usage(input_tokens=884, output_tokens=20, cut=True)
+40 structured answers {'valid': 21, 'cut, reported as invalid': 19}
+reader left in the middle: next answer after 0.01 s

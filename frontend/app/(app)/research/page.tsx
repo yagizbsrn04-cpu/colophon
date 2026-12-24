@@ -1,0 +1,11 @@
+import { getTranslations } from "next-intl/server";
+import { PageHeader } from "@/components/shell/app-shell";
+import { NotConnectedState } from "@/components/ui/states";
+import { getViewer } from "@/lib/session";
+import { ResearchScreen } from "./screen";
+export default async function Page() {
+  const viewer = await getViewer();
+  if (viewer.kind === "signed-in") return viewer.org ? <ResearchScreen key={viewer.org.id} org={viewer.org} /> : null;
+  const t = await getTranslations();
+  return <><PageHeader title={t("nav.research")} /><NotConnectedState title={t("common.notConnectedTitle")} body={t("common.needsServer")} /></>;
+}

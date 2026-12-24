@@ -1,0 +1,92 @@
+# Development stack. Passwords come from .env next to this file; there are no defaults on purpose.
+x-limits: &limits  # our own images need no special rights at all
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  pids_limit: 512
+services:
+  db:
+    image: pgvector/pgvector:0.8.1-pg16
+    environment: { POSTGRES_DB: colophon, POSTGRES_PASSWORD: "${DB_ADMIN_PASSWORD:?set in .env}" }
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U postgres -d colophon"], interval: 3s, retries: 20 }
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--save", "", "--maxmemory", "64mb", "--maxmemory-policy", "volatile-ttl"]
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 3s, retries: 20 }
+  bootstrap:
+    image: pgvector/pgvector:0.8.1-pg16
+    depends_on: { db: { condition: service_healthy } }
+    environment: { PGPASSWORD: "${DB_ADMIN_PASSWORD:?}", OWNER: "${DB_OWNER_PASSWORD:?set in .env}", API: "${DB_API_PASSWORD:?set in .env}", WORKER: "${DB_WORKER_PASSWORD:?set in .env}" }
+    volumes: ["./backend/migrations/sql/bootstrap.sql:/bootstrap.sql:ro"]
+    command: ["sh", "-c", "psql -h db -U postgres -d colophon -v owner_password=\"$$OWNER\" -v api_password=\"$$API\" -v worker_password=\"$$WORKER\" -f /bootstrap.sql"]
+  migrate:
+    <<: *limits
+    build: ./backend
+    depends_on: { bootstrap: { condition: service_completed_successfully } }
+    environment: { COLOPHON_MIGRATION_URL: "postgresql+psycopg://app_owner:${DB_OWNER_PASSWORD}@db/colophon" }
+    command: ["alembic", "upgrade", "head"]
+  api:
+    <<: *limits
+    build: ./backend
+    depends_on: { migrate: { condition: service_completed_successfully }, redis: { condition: service_healthy } }
+    environment:
+      COLOPHON_DATABASE_URL: "postgresql+psycopg://app_api:${DB_API_PASSWORD}@db/colophon"
+      COLOPHON_REDIS_URL: "redis://redis:6379/0"
+      COLOPHON_PUBLIC_ORIGINS: '["http://localhost:3000"]'
+      COLOPHON_ALLOWED_HOSTS: '["api", "localhost", "127.0.0.1"]'
+      COLOPHON_STORAGE_DIR: /data/files
+      COLOPHON_EMBEDDING_URL: "http://models:8010"
+      COLOPHON_EMBEDDING_MODEL: "${EMBEDDING_MODEL:-bge-m3}"
+      COLOPHON_LLM_URL: "${LLM_URL:-http://llm:8020}"  # BASLAT-TAM.bat points it at Windows when there is a graphics card
+      COLOPHON_LLM_KEY: "${LLM_KEY:-}"
+      COLOPHON_SECRETS_KEY: "${SECRETS_KEY:-}"  # protects the access data of connected services
+      FORWARDED_ALLOW_IPS: "*"  # only the web container can reach this one
+    networks: [default, front]
+    volumes: [files:/data/files]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+  worker:  # reads uploaded documents
+    <<: *limits
+    build: ./backend
+    depends_on: { migrate: { condition: service_completed_successfully } }
+    environment:
+      COLOPHON_DATABASE_URL: "postgresql+psycopg://app_worker:${DB_WORKER_PASSWORD}@db/colophon"
+      COLOPHON_STORAGE_DIR: /data/files
+      COLOPHON_EMBEDDING_URL: "http://models:8010"
+      COLOPHON_EMBEDDING_MODEL: "${EMBEDDING_MODEL:-bge-m3}"
+      COLOPHON_PUBLIC_ORIGINS: '["http://localhost:3000"]'
+      COLOPHON_SECRETS_KEY: "${SECRETS_KEY:-}"
+    volumes: [files:/data/files]
+    command: ["python", "-m", "app.worker"]
+    init: true
+    restart: on-failure
+    healthcheck: { test: ["CMD", "python", "-c", "import os,time; raise SystemExit(time.time() - os.path.getmtime('/tmp/worker-alive') > 60)"], interval: 10s, retries: 6 }
+  models:  # the language model for search by meaning; downloads it once (about 590 MB), and the model for answers too (about 2.7 GB)
+    <<: *limits
+    build: ./backend
+    environment: { COLOPHON_MODELS_DIR: /data/models, COLOPHON_EMBEDDING_MODEL: "${EMBEDDING_MODEL:-bge-m3}", COLOPHON_CHAT_MODEL: qwen3.5-4b }
+    volumes: [models:/data/models]
+    command: ["uvicorn", "--factory", "app.embedding.server:create_app", "--host", "0.0.0.0", "--port", "8010", "--no-access-log", "--no-server-header"]
+    restart: on-failure
+    healthcheck: { test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8010/status', timeout=3)"], interval: 10s, retries: 12 }
+  llm:  # writes answers. On Windows with an NVIDIA card yapay-zeka.ps1 does this instead; compose.gpu.yaml is for Linux servers
+    profiles: [llm]
+    environment: { LLAMA_API_KEY: "${LLM_KEY:-}" }
+    image: ghcr.io/ggml-org/llama.cpp:server-b12004
+    volumes: ["models:/data/models:ro"]
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        file=/data/models/qwen3.5-4b/Qwen3.5-4B-Q4_K_M.gguf
+        until [ -f "$$file" ]; do echo "waiting for the model file"; sleep 10; done
+        exec /app/llama-server --model "$$file" --host 0.0.0.0 --port 8020 --ctx-size 8192 --parallel 1 --reasoning off --no-webui --offline
+    init: true
+    restart: on-failure
+  web:
+    <<: *limits
+    build: ./frontend
+    depends_on: { api: { condition: service_healthy }, worker: { condition: service_started }, models: { condition: service_started } }
+    environment: { BACKEND_URL: "http://api:8000" }
+    networks: [front]  # reaches the API only, not the database
+    ports: ["127.0.0.1:3000:3000"]
+networks: { front: {} }
+volumes: { db: {}, files: {}, models: {} }

@@ -1,0 +1,13 @@
+{
+  "question": "Nordwind tedarik sözleşmesini ne zaman feshedebiliriz ve maliyeti ne olur?",
+  "c1": "Taraflardan her biri sözleşmeyi 90 gün önceden yazılı bildirimle feshedebilir.",
+  "c2": "30 Haziran 2027’den önce fesih, kalan sipariş değerinin %4’üne mal olur.",
+  "c3": "Teslim edilmiş mallar büyük olasılıkla iade edilebilir.",
+  "c4": "İki teslimat kaçırılırsa ücret alınmaz.",
+  "tail": "Bu son noktaya güvenmeden önce hukuk ekibinize danışın.",
+  "error": "14. sayfa okunamayan bir tarama. Diğer 38 sayfa dizine eklenmedi.",
+  "alert1": "品質管理手順書.pdf dizine eklenemedi",
+  "detail1": "14. sayfa okunamayan bir tarama. Dosyayı değiştirin veya sayfayı atlayın.",
+  "alert2": "Bu hafta 12 yanıt destekleyen bir kaynak göstermedi",
+  "detail2": "Soruların çoğu, hakkında belge bulunmayan seyahat politikasıyla ilgiliydi."
+}

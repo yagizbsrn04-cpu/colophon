@@ -1,0 +1,7 @@
+== 0.8.1: account, knowledge base, document
+status ["ready","tr"]
+== 0.12.0 on the same data
+old session: old@example.test
+model service away: {"meaning":false,"waiting":1,"found":[["tr.pdf",1,"words"]]}
+model service there: {"meaning":true,"waiting":0,"found":[["tr.pdf",1,"words"]]}
+by meaning only:     {"meaning":true,"waiting":0,"found":[["tr.pdf",1,"meaning"]]}

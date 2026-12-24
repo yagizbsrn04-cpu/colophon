@@ -1,0 +1,58 @@
+name: Backend
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: pgvector/pgvector:0.8.1-pg16
+        env: { POSTGRES_PASSWORD: ci-only }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U postgres" --health-interval 3s --health-retries 20
+      redis: { image: "redis:7.4-alpine", ports: ["6379:6379"] }
+    env: { COLOPHON_TEST_ADMIN_URL: "postgresql://postgres:ci-only@localhost:5432/postgres", COLOPHON_TEST_REDIS_URL: "redis://localhost:6379/0" }
+    defaults: { run: { working-directory: backend } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y postgresql-client-16 poppler-utils
+      - run: pipx install uv==0.11.32
+      - run: bash run-checks.sh
+  stack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: for n in ADMIN OWNER API WORKER; do echo "DB_${n}_PASSWORD=$(openssl rand -hex 16)"; done > .env
+      - run: docker compose up --build --detach --wait --wait-timeout 300 db api worker models web
+      - run: docker compose exec -T api python -c "import urllib.request as u; print(u.urlopen('http://127.0.0.1:8000/readyz').read())"
+      - name: Sign up through the web container
+        run: |
+          curl -fsS -c jar -H 'Origin: http://localhost:3000' -H 'Content-Type: application/json' http://localhost:3000/api/v1/auth/sign-up \
+            -d '{"name":"CI","email":"ci@example.test","password":"violet-kettle-harbour-92","organization":"CI"}'
+          curl -fsS -b jar http://localhost:3000/api/v1/me | grep -q ci@example.test
+      - name: Upload a document and wait until the worker has read it
+        run: |
+          B=http://localhost:3000/api/v1; O='Origin: http://localhost:3000'
+          ORG=$(curl -fsS -b jar $B/me | jq -r '.organizations[0].id')
+          KB=$(curl -fsS -b jar -H "$O" -H 'Content-Type: application/json' $B/orgs/$ORG/knowledge-bases -d '{"name":"CI"}' | jq -r .id)
+          DOC=$(echo 'The lease ends in June.' | curl -fsS -b jar -H "$O" -H 'Content-Type: application/octet-stream' -H 'X-File-Name: lease.txt' --data-binary @- $B/orgs/$ORG/knowledge-bases/$KB/documents | jq -r .id)
+          for i in $(seq 30); do [ "$(curl -fsS -b jar $B/orgs/$ORG/documents/$DOC | jq -r .status)" = ready ] && break; sleep 2; done
+          search() { curl -fsS -b jar -H "$O" -H 'Content-Type: application/json' $B/orgs/$ORG/search -d "{\"query\":\"$1\"}"; }
+          search lease | jq -e '.results[0].match' || exit 1
+          for i in $(seq 90); do search 'Kira sözleşmesi ne zaman bitiyor' | jq -e '.meaning and .waiting == 0 and .results[0].match == "meaning"' && exit 0; sleep 5; done; exit 1
+      - if: failure()
+        run: docker compose logs
+  models:  # started by hand: compares the language models, takes one to three hours
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    defaults: { run: { working-directory: backend } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: pipx install uv==0.11.32
+      - run: uv run --frozen python -m app.embedding.benchmark --out results --models-dir models
+      - uses: actions/upload-artifact@v4
+        with: { name: model-comparison, path: backend/results }

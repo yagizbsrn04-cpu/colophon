@@ -1,0 +1,18 @@
+-- 1 people: 27 requests/s, 0 errors
+   me             n=  24 median      7 ms   95%     10 ms
+   documents      n=  51 median     28 ms   95%     32 ms
+   filter         n=  37 median     16 ms   95%     21 ms
+   document text  n=  42 median     15 ms   95%     17 ms
+   bases          n=  46 median     10 ms   95%     13 ms
+   overview       n=  37 median     56 ms   95%     60 ms
+   conversations  n=  51 median      8 ms   95%     12 ms
+   search         n=  36 median    120 ms   95%    136 ms
+-- 40 people: 81 requests/s, 0 errors
+   me             n= 140 median    170 ms   95%    296 ms
+   documents      n= 132 median    265 ms   95%    434 ms
+   filter         n= 137 median    224 ms   95%    413 ms
+   document text  n= 130 median    241 ms   95%    477 ms
+   bases          n= 121 median    228 ms   95%    422 ms
+   overview       n= 117 median    285 ms   95%    485 ms
+   conversations  n= 129 median    230 ms   95%    433 ms
+   search         n= 107 median    559 ms   95%    768 ms

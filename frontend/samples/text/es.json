@@ -1,0 +1,13 @@
+{
+  "question": "¿Cuándo podemos rescindir el contrato de suministro con Nordwind y cuánto cuesta?",
+  "c1": "Cualquiera de las partes puede rescindirlo con 90 días de aviso por escrito.",
+  "c2": "Rescindirlo antes del 30 de junio de 2027 cuesta el 4 % del valor de los pedidos pendientes.",
+  "c3": "La mercancía ya entregada probablemente se pueda devolver.",
+  "c4": "La comisión no se aplica tras dos entregas incumplidas.",
+  "tail": "Consulte este último punto con su equipo jurídico antes de darlo por bueno.",
+  "error": "La página 14 es un escaneo ilegible. Las otras 38 páginas no se indexaron.",
+  "alert1": "No se pudo indexar 品質管理手順書.pdf",
+  "detail1": "La página 14 es un escaneo ilegible. Sustituya el archivo u omita la página.",
+  "alert2": "12 respuestas no tuvieron una fuente que las respaldara esta semana",
+  "detail2": "La mayoría de las preguntas trataban sobre la política de viajes, que no tiene documentos."
+}

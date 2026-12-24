@@ -1,0 +1,5 @@
+# For Linux servers with an NVIDIA card: docker compose --profile llm -f compose.yaml -f compose.gpu.yaml up
+services:
+  llm:
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda-b12004
+    deploy: { resources: { reservations: { devices: [{ driver: nvidia, count: 1, capabilities: [gpu] }] } } }

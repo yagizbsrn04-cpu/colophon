@@ -1,0 +1,13 @@
+{
+  "question": "When can we end the Nordwind supply contract, and what does it cost?",
+  "c1": "Either side can end the contract with 90 days of written notice.",
+  "c2": "Ending it before 30 June 2027 costs 4% of the remaining order value.",
+  "c3": "Stock that was already delivered can probably be returned.",
+  "c4": "The fee is waived after two missed deliveries.",
+  "tail": "Check this last point with your legal team before relying on it.",
+  "error": "Page 14 is an unreadable scan. The other 38 pages were not indexed.",
+  "alert1": "品質管理手順書.pdf could not be indexed",
+  "detail1": "Page 14 is an unreadable scan. Replace the file or skip the page.",
+  "alert2": "12 answers cited no supporting source this week",
+  "detail2": "Most questions were about travel policy, which has no documents."
+}

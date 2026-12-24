@@ -1,0 +1,61 @@
+[project]
+name = "colophon-backend"
+version = "0.12.0"
+requires-python = ">=3.13"
+dependencies = [
+  "fastapi==0.168.4",
+  "uvicorn==0.58.0",
+  "pydantic-settings==2.16.4",
+  "sqlalchemy[asyncio]==2.1.10",
+  "alembic==1.20.1",
+  "psycopg[binary]==3.3.11",
+  "prometheus-client==0.27.0",
+  "argon2-cffi==25.1.0",
+  "redis==8.2.1",
+  "python-docx==1.2.0",
+  "python-pptx==1.0.2",
+  "openpyxl==3.1.5",
+  "defusedxml==0.7.1",
+  "charset-normalizer==3.5.3",
+  "py3langid==0.4.0",
+  "pystemmer==3.2.1",
+  "onnxruntime==1.32.0",
+  "tokenizers==0.23.3",
+  "numpy==2.5.5",
+  "regex==2026.12.23",
+  "httpx==0.29.0",
+  "cryptography==51.0.1",
+]
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "pytest-asyncio==1.5.0",
+    "ruff==0.17.8",
+    "mypy==2.5.0",
+    "reportlab==5.2.0",
+    "onnx==1.24.0",
+]
+
+[tool.uv]
+package = false
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+testpaths = ["tests"]
+pythonpath = ["."]
+[tool.ruff]
+line-length = 120
+[tool.ruff.lint]
+ignore = ["E501"]  # the formatter wraps code; what stays long is SQL
+select = ["E", "F", "I", "UP", "B", "S", "ASYNC", "RUF", "SIM"]
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["F811", "ASYNC", "RUF001", "RUF007", "E731", "RUF100", "S", "E501", "RUF012"]
+"app/retrieval/*" = ["S608"]  # table names and vector sizes come from models.py; every value is a bound parameter
+[tool.mypy]
+strict = true
+plugins = ["pydantic.mypy"]
+files = ["app", "migrations"]
+[[tool.mypy.overrides]]
+module = ["py3langid.*", "Stemmer.*", "regex.*", "onnxruntime.*", "openpyxl.*", "pptx.*"]
+ignore_missing_imports = true
